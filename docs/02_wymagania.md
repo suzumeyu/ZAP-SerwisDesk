@@ -78,7 +78,7 @@ flowchart TD
 
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
-| FR-01 | [ ] | Jako [aktor] chcę [akcja], aby [wartość]. | ACT-02 | Must | PROC-01 | MOD-01 |
+| FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
 | FR-02 | [ ] | Jako … chcę … aby … | | Must | | |
 | FR-03 | [ ] | | | Must | | |
 | FR-04 | [ ] | | | Must | | |
@@ -91,17 +91,17 @@ flowchart TD
 
 ### Kryteria akceptacji
 
-#### FR-01: [Tytuł]
+#### FR-01: Rejestracja zgłoszenia przez WWW
 
-- **Given** [stan początkowy, np. klient jest zalogowany i termin 12.03 10:00 ma wolne miejsca]
-- **When** [akcja, np. klient wybiera termin i klika „Rezerwuj”]
-- **Then** [oczekiwany wynik, np. system zapisuje rezerwację ze statusem NOWA i wysyła e-mail z numerem rezerwacji]
+- **Given** Klient ma otwarty formularz zgłoszeniowy.
+- **When** Klient uzupełnia wymagane pola i wysyła formularz.
+- **Then** System zapisuje zgłoszenie i wyświetla jego unikalny numer.
 
 *Scenariusz błędu:*
 
-- **Given** [ ]
-- **When** [ ]
-- **Then** [ ]
+- **Given** Klient nie uzupełnił wymaganego pola formularza.
+- **When** Klient próbuje wysłać formularz.
+- **Then** System wyświetla komunikat o brakujących danych i nie rejestruje zgłoszenia.
 
 #### FR-02: [Tytuł]
 
