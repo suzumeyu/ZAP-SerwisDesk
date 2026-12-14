@@ -79,10 +79,10 @@ flowchart TD
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
 | FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
-| FR-02 | Rejestracja reklamacji z e-maila | Jako pracownik obsługi chcę rejestrować reklamacje otrzymane pocztą elektroniczną, aby wszystkie reklamacje były dostępne w jednym systemie. | ACT-03 | Must | | |
-| FR-03 | Przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę przypisać sprawę do odpowiedniej grupy wsparcia, aby trafiła do osób posiadających właściwe kompetencje. | ACT-03 | Must | | |
-| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | |
-| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | |
+| FR-02 | Rejestracja reklamacji z e-maila | Jako pracownik obsługi chcę rejestrować reklamacje otrzymane pocztą elektroniczną, aby wszystkie reklamacje były dostępne w jednym systemie. | ACT-03 | Must | | MOD-01 |
+| FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | | MOD-03 |
+| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | MOD-02 |
+| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | MOD-04 |
 | FR-06 | [ ] | | | Should | | |
 | FR-07 | [ ] | | | Should | | |
 | FR-08 | [ ] | | | Should | | |
@@ -95,7 +95,7 @@ flowchart TD
 
 - **Given** Klient ma otwarty formularz zgłoszeniowy.
 - **When** Klient uzupełnia wymagane pola i wysyła formularz.
-- **Then** System zapisuje zgłoszenie i wyświetla jego unikalny numer.
+- **Then** System zapisuje zgłoszenie, wyświetla jego unikalny numer referencyjny oraz potwierdzenie przyjęcia.
 
 *Scenariusz błędu:*
 
@@ -115,23 +115,23 @@ flowchart TD
 - **When** Pracownik próbuje zarejestrować reklamację bez uzupełnienia brakujących danych.
 - **Then** System wyświetla komunikat o brakujących danych i nie zapisuje reklamacji.
 
-#### FR-03: Przypisanie sprawy do grupy wsparcia
+#### FR-03: Automatyczne przypisanie sprawy do grupy wsparcia
 
-- **Given** W systemie znajduje się zarejestrowana sprawa, która nie została jeszcze przypisana do grupy wsparcia.
-- **When** Pracownik obsługi wybiera grupę wsparcia i zatwierdza swój wybór.
-- **Then** System zapisuje przypisanie, a sprawa pojawia się na liście spraw wybranej grupy.
+- **Given** W systemie istnieje reguła przypisania odpowiadająca typowi i kategorii sprawy.
+- **When** Sprawa zostaje zarejestrowana z odpowiednim typem i kategorią.
+- **Then** System automatycznie przypisuje sprawę do właściwej grupy wsparcia.
 
-*Scenariusz błędu:*
+*Scenariusz alternatywny:*
 
-- **Given** Pracownik obsługi nie wybrał grupy wsparcia.
-- **When** Pracownik próbuje zatwierdzić przypisanie.
-- **Then** System wyświetla komunikat o konieczności wybrania grupy i pozostawia sprawę nieprzypisaną.
+- **Given** Nie istnieje reguła przypisania odpowiadająca danej sprawie.
+- **When** Sprawa zostaje zarejestrowana.
+- **Then** System przekazuje sprawę do kolejki weryfikacji.
 
 #### FR-04: Zmiana statusu sprawy
 
 - **Given** W systemie znajduje się zarejestrowana sprawa.
 - **When** Pracownik obsługi wybiera nowy dozwolony status i zatwierdza zmianę.
-- **Then** System zapisuje nowy status i wyświetla go w szczegółach sprawy.
+- **Then** System zapisuje nowy status, wyświetla go w szczegółach sprawy oraz zapisuje zmianę w historii sprawy.
 
 *Scenariusz błędu:*
 
@@ -143,7 +143,7 @@ flowchart TD
 
 - **Given** W systemie znajduje się sprawa z określonym terminem pierwszej odpowiedzi.
 - **When** Pracownik obsługi otwiera szczegóły sprawy.
-- **Then** System wyświetla termin pierwszej odpowiedzi oraz informację, czy został on przekroczony.
+- **Then** System wyświetla termin pierwszej merytorycznej odpowiedzi oraz informację, czy termin SLA został przekroczony.
 
 *Scenariusz przekroczenia terminu:*
 
