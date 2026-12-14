@@ -79,10 +79,10 @@ flowchart TD
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
 | FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
-| FR-02 | [ ] | Jako … chcę … aby … | | Must | | |
-| FR-03 | [ ] | | | Must | | |
-| FR-04 | [ ] | | | Must | | |
-| FR-05 | [ ] | | | Must | | |
+| FR-02 | Rejestracja reklamacji z e-maila | Jako pracownik obsługi chcę rejestrować reklamacje otrzymane pocztą elektroniczną, aby wszystkie reklamacje były dostępne w jednym systemie. | ACT-03 | Must | | |
+| FR-03 | Przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę przypisać sprawę do odpowiedniej grupy wsparcia, aby trafiła do osób posiadających właściwe kompetencje. | ACT-03 | Must | | |
+| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | |
+| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | |
 | FR-06 | [ ] | | | Should | | |
 | FR-07 | [ ] | | | Should | | |
 | FR-08 | [ ] | | | Should | | |
@@ -103,11 +103,53 @@ flowchart TD
 - **When** Klient próbuje wysłać formularz.
 - **Then** System wyświetla komunikat o brakujących danych i nie rejestruje zgłoszenia.
 
-#### FR-02: [Tytuł]
+#### FR-02: Rejestracja reklamacji z e-maila
 
-- **Given** [ ]
-- **When** [ ]
-- **Then** [ ]
+- **Given** Pracownik obsługi otrzymał wiadomość e-mail zawierającą reklamację klienta.
+- **When** Pracownik wprowadza dane reklamacji do systemu i zatwierdza formularz.
+- **Then** System zapisuje reklamację, nadaje jej unikalny numer i wyświetla ją na liście spraw.
+
+*Scenariusz błędu:*
+
+- **Given** Wiadomość e-mail nie zawiera wszystkich wymaganych danych do rejestracji reklamacji.
+- **When** Pracownik próbuje zarejestrować reklamację bez uzupełnienia brakujących danych.
+- **Then** System wyświetla komunikat o brakujących danych i nie zapisuje reklamacji.
+
+#### FR-03: Przypisanie sprawy do grupy wsparcia
+
+- **Given** W systemie znajduje się zarejestrowana sprawa, która nie została jeszcze przypisana do grupy wsparcia.
+- **When** Pracownik obsługi wybiera grupę wsparcia i zatwierdza swój wybór.
+- **Then** System zapisuje przypisanie, a sprawa pojawia się na liście spraw wybranej grupy.
+
+*Scenariusz błędu:*
+
+- **Given** Pracownik obsługi nie wybrał grupy wsparcia.
+- **When** Pracownik próbuje zatwierdzić przypisanie.
+- **Then** System wyświetla komunikat o konieczności wybrania grupy i pozostawia sprawę nieprzypisaną.
+
+#### FR-04: Zmiana statusu sprawy
+
+- **Given** W systemie znajduje się zarejestrowana sprawa.
+- **When** Pracownik obsługi wybiera nowy dozwolony status i zatwierdza zmianę.
+- **Then** System zapisuje nowy status i wyświetla go w szczegółach sprawy.
+
+*Scenariusz błędu:*
+
+- **Given** Pracownik obsługi nie posiada uprawnień do zmiany statusu danej sprawy.
+- **When** Pracownik próbuje zmienić jej status.
+- **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i zachowuje dotychczasowy status.
+
+#### FR-05: Kontrola terminu pierwszej odpowiedzi
+
+- **Given** W systemie znajduje się sprawa z określonym terminem pierwszej odpowiedzi.
+- **When** Pracownik obsługi otwiera szczegóły sprawy.
+- **Then** System wyświetla termin pierwszej odpowiedzi oraz informację, czy został on przekroczony.
+
+*Scenariusz przekroczenia terminu:*
+
+- **Given** Termin pierwszej odpowiedzi upłynął, a klient nie otrzymał jeszcze odpowiedzi.
+- **When** System sprawdza termin realizacji pierwszej odpowiedzi.
+- **Then** System oznacza sprawę jako posiadającą przekroczony termin pierwszej odpowiedzi.
 
 ## 2.4. Wymagania niefunkcjonalne (ISO/IEC 25010)
 
