@@ -26,33 +26,73 @@ Tory (swimlanes) w Mermaid: subgraph na aktora. BPMN z innego narzędzia → źr
 Wzorce: S08 — atlas diagramów.
 -->
 
-### PROC-01: [Nazwa procesu, np. Rezerwacja terminu]
 
-**Wyzwalacz:** [ ] · **Aktorzy:** ACT-02, ACT-03 · **Powiązane wymagania:** FR-01, FR-02, FR-03
+### PROC-01: Przyjęcie, rejestracja i przydział zgłoszenia
+
+**Wyzwalacz:** Zgłoszenie sprawy przez formularz WWW lub e-mail.
+**Aktorzy:** ACT-02, ACT-03.
+**Powiązane wymagania:** FR-01, FR-02, FR-03.
 
 ```mermaid
 flowchart TD
+    S([Start]) --> A{Kanał zgłoszenia}
+
     subgraph K["Klient (ACT-02)"]
-        S([Start]) --> A1[Wybiera usługę i termin]
-        A1 --> A2[Potwierdza dane]
+        K1[Wypełnia i wysyła formularz WWW]
+        K2[Wysyła reklamację e-mailem]
     end
-    subgraph SYS["System"]
-        A2 --> B1{Termin wolny?}
-        B1 -- tak --> B2[Zapisuje rezerwację<br/>status: NOWA]
-        B1 -- nie --> B3[Wyświetla komunikat<br/>i proponuje inne terminy]
-        B3 --> A1
-        B2 --> B4[Wysyła potwierdzenie e-mail]
-    end
+
     subgraph P["Pracownik obsługi (ACT-03)"]
-        B4 --> C1{Akceptuje?}
-        C1 -- tak --> C2[Zatwierdza rezerwację]
-        C1 -- nie --> C3[Odrzuca z uzasadnieniem]
+        P1[Wprowadza dane reklamacji]
     end
-    C2 --> E([Koniec])
-    C3 --> E
+
+    subgraph SYS["System SerwisDesk"]
+        B1[Sprawdza wymagane dane]
+        B2{Dane kompletne?}
+        B3[Wyświetla komunikat o brakach]
+        B4[Rejestruje sprawę i nadaje numer]
+        B5[Potwierdza przyjęcie sprawy]
+        B6{Pasująca reguła przydziału?}
+        B7[Przypisuje sprawę do grupy wsparcia]
+        B8["Przekazuje do kolejki weryfikacji - Do potwierdzenia"]
+    end
+
+    A -->|WWW| K1
+    A -->|E-mail| K2
+    K2 --> P1
+    K1 --> B1
+    P1 --> B1
+    B1 --> B2
+    B2 -->|Nie| B3
+    B3 --> X([Sprawa niezarejestrowana])
+    B2 -->|Tak| B4
+    B4 --> B5
+    B5 --> B6
+    B6 -->|Tak| B7
+    B6 -->|Nie| B8
+    B7 --> E([Koniec])
+    B8 --> E
 ```
 
-**Opis:** [1–3 zdania: co pokazuje diagram, jakie są ścieżki błędów]
+**Opis:** Proces przedstawia przyjęcie zgłoszenia,
+sprawdzenie wymaganych danych, rejestrację oraz
+automatyczny przydział sprawy do grupy wsparcia.
+W przypadku brakujących danych sprawa nie zostaje
+zarejestrowana, natomiast brak pasującej reguły
+przydziału powoduje przekazanie jej do kolejki
+weryfikacji. Proces kończy się przydzieleniem sprawy,
+przekazaniem jej do weryfikacji lub odrzuceniem próby
+rejestracji (FR-01, FR-02, FR-03).
+
+**Założenia – Do potwierdzenia:**
+
+- Sposób rejestracji reklamacji otrzymanych e-mailem.
+  Obecnie przyjęto ręczne wprowadzanie danych przez
+  pracownika obsługi (FR-02).
+- Sposób organizacji kolejki weryfikacji w przypadku
+  braku pasującej reguły przydziału
+  (FR-03, pytanie P-02 w Issue #8).
+
 
 ### PROC-02: [Nazwa procesu]
 
