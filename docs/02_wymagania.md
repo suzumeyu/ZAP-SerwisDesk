@@ -107,13 +107,17 @@ flowchart TD
 
 - **Given** Pracownik obsługi otrzymał wiadomość e-mail zawierającą reklamację klienta.
 - **When** Pracownik wprowadza dane reklamacji do systemu i zatwierdza formularz.
-- **Then** System zapisuje reklamację, nadaje jej unikalny numer i wyświetla ją na liście spraw.
+- **Then** System zapisuje reklamację, nadaje jej unikalny numer, wyświetla ją na liście spraw oraz wysyła klientowi wiadomość e-mail z potwierdzeniem przyjęcia reklamacji i jej numerem.
+
 
 *Scenariusz błędu:*
 
 - **Given** Wiadomość e-mail nie zawiera wszystkich wymaganych danych do rejestracji reklamacji.
 - **When** Pracownik próbuje zarejestrować reklamację bez uzupełnienia brakujących danych.
 - **Then** System wyświetla komunikat o brakujących danych i nie zapisuje reklamacji.
+
+**Założenie – Do potwierdzenia:** Obecnie przyjęto ręczną rejestrację reklamacji otrzymanych e-mailem przez pracownika obsługi. Sposób rejestracji (ręczny lub automatyczny) wymaga potwierdzenia przez Zamawiającego.
+
 
 #### FR-03: Automatyczne przypisanie sprawy do grupy wsparcia
 
@@ -145,11 +149,13 @@ flowchart TD
 - **When** Pracownik obsługi otwiera szczegóły sprawy.
 - **Then** System wyświetla termin pierwszej merytorycznej odpowiedzi oraz informację, czy termin SLA został przekroczony.
 
+
 *Scenariusz przekroczenia terminu:*
 
-- **Given** Termin pierwszej odpowiedzi upłynął, a klient nie otrzymał jeszcze odpowiedzi.
-- **When** System sprawdza termin realizacji pierwszej odpowiedzi.
-- **Then** System oznacza sprawę jako posiadającą przekroczony termin pierwszej odpowiedzi.
+- **Given** Termin pierwszej merytorycznej odpowiedzi upłynął, a klient nie otrzymał jeszcze takiej odpowiedzi.
+- **When** Pracownik obsługi otwiera widok szczegółów sprawy.
+- **Then** System wyświetla informację o przekroczeniu terminu pierwszej merytorycznej odpowiedzi.
+
 
 ## 2.4. Wymagania niefunkcjonalne (ISO/IEC 25010)
 
