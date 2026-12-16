@@ -27,6 +27,7 @@ Wzorce: S08 — atlas diagramów.
 -->
 
 
+
 ### PROC-01: Przyjęcie, rejestracja i przydział zgłoszenia
 
 **Wyzwalacz:** Zgłoszenie sprawy przez formularz WWW lub e-mail.
@@ -38,59 +39,101 @@ flowchart TD
     S([Start]) --> A{Kanał zgłoszenia}
 
     subgraph K["Klient (ACT-02)"]
-        K1[Wypełnia i wysyła formularz WWW]
-        K2[Wysyła reklamację e-mailem]
+        K1[Wybiera kategorię i wypełnia formularz WWW]
+        K2{Wysłać formularz?}
+        K3{Poprawić dane?}
+        K4[Wysyła reklamację e-mailem]
+        K5[Uzupełnia brakujące informacje]
     end
 
     subgraph P["Pracownik obsługi (ACT-03)"]
-        P1[Wprowadza dane reklamacji]
+        P1[Analizuje zarejestrowaną sprawę]
+        P2{Informacje wystarczające?}
+        P3[Kontaktuje się z klientem]
+        P4[Ustala typ i kategorię sprawy]
+        P5[Przegląda sprawę w kolejce weryfikacji]
+        P6[Wybiera właściwą grupę wsparcia]
     end
 
     subgraph SYS["System SerwisDesk"]
-        B1[Sprawdza wymagane dane]
+        B1[Sprawdza wymagane pola formularza]
         B2{Dane kompletne?}
-        B3[Wyświetla komunikat o brakach]
-        B4[Rejestruje sprawę i nadaje numer]
-        B5[Potwierdza przyjęcie sprawy]
-        B6{Pasująca reguła przydziału?}
-        B7[Przypisuje sprawę do grupy wsparcia]
-        B8["Przekazuje do kolejki weryfikacji - Do potwierdzenia"]
+        B3[Blokuje wysłanie i wskazuje brakujące pola]
+        B4[Rejestruje zgłoszenie wraz z kategorią i nadaje numer]
+        B5[Wyświetla potwierdzenie i numer zgłoszenia]
+        B6[Automatycznie rejestruje reklamację i nadaje numer]
+        B7[Wysyła potwierdzenie i numer reklamacji e-mailem]
+        B8[Sprawa pozostaje otwarta i oczekuje na dane]
+        B9[Zapisuje typ i kategorię sprawy]
+        B10{Typ i kategoria znane?}
+        B11[Sprawdza reguły przydziału]
+        B12{Pasująca reguła przydziału?}
+        B13[Automatycznie przypisuje sprawę do grupy wsparcia]
+        B14["Przekazuje do kolejki weryfikacji - organizacja do potwierdzenia"]
+        B15[Przypisuje sprawę do wybranej grupy i usuwa ją z kolejki]
     end
 
     A -->|WWW| K1
-    A -->|E-mail| K2
-    K2 --> P1
-    K1 --> B1
-    P1 --> B1
+    K1 --> K2
+    K2 -->|Tak| B1
+    K2 -->|Nie| X([Rezygnacja - brak rejestracji])
+
     B1 --> B2
     B2 -->|Nie| B3
-    B3 --> X([Sprawa niezarejestrowana])
+    B3 --> K3
+    K3 -->|Tak| K1
+    K3 -->|Nie| X
     B2 -->|Tak| B4
     B4 --> B5
-    B5 --> B6
-    B6 -->|Tak| B7
-    B6 -->|Nie| B8
-    B7 --> E([Koniec])
-    B8 --> E
+    B5 --> B10
+
+    A -->|E-mail| K4
+    K4 --> B6
+    B6 --> B7
+    B7 --> P1
+
+    P1 --> P2
+    P2 -->|Nie| P3
+    P3 --> B8
+    B8 --> K5
+    K5 --> P1
+    P2 -->|Tak| P4
+    P4 --> B9
+    B9 --> B10
+
+    B10 -->|Nie| P1
+    B10 -->|Tak| B11
+    B11 --> B12
+
+    B12 -->|Tak| B13
+    B12 -->|Nie| B14
+    B14 --> P5
+    P5 --> P6
+    P6 --> B15
+
+    B13 --> E([Koniec - sprawa przydzielona])
+    B15 --> E
 ```
 
-**Opis:** Proces przedstawia przyjęcie zgłoszenia,
-sprawdzenie wymaganych danych, rejestrację oraz
-automatyczny przydział sprawy do grupy wsparcia.
-W przypadku brakujących danych sprawa nie zostaje
-zarejestrowana, natomiast brak pasującej reguły
-przydziału powoduje przekazanie jej do kolejki
-weryfikacji. Proces kończy się przydzieleniem sprawy,
-przekazaniem jej do weryfikacji lub odrzuceniem próby
-rejestracji (FR-01, FR-02, FR-03).
+**Opis:** Proces przedstawia przyjęcie i rejestrację zgłoszenia
+przez formularz WWW lub automatyczną rejestrację reklamacji
+otrzymanej e-mailem. W przypadku brakujących danych klient
+może poprawić formularz lub zrezygnować, natomiast
+zarejestrowana reklamacja pozostaje otwarta i oczekuje
+na uzupełnienie informacji. Proces kończy się automatycznym
+lub ręcznym przydzieleniem sprawy do grupy wsparcia albo
+rezygnacją klienta przed rejestracją zgłoszenia
+(FR-01, FR-02, FR-03).
 
 **Założenia – Do potwierdzenia:**
 
-- Sposób rejestracji reklamacji otrzymanych e-mailem.
-  Obecnie przyjęto ręczne wprowadzanie danych przez
-  pracownika obsługi (FR-02).
+- Sposób ustalania typu sprawy w przypadku zgłoszeń
+  przesyłanych przez formularz WWW (FR-01).
+  W przypadku braku określonego typu przyjęto
+  weryfikację sprawy przez pracownika obsługi.
 - Sposób organizacji kolejki weryfikacji w przypadku
-  braku pasującej reguły przydziału
+  braku pasującej reguły przydziału – jedna wspólna
+  kolejka lub osobne kolejki zależne od rodzaju sprawy
   (FR-03, pytanie P-02 w Issue #8).
 
 
