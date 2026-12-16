@@ -80,13 +80,13 @@ Wpływ i zainteresowanie podano w skali N (niski), Ś (średni), W (wysoki). Udz
 
 ## 1.4. Skład zespołu projektowego i macierz odpowiedzialności (RACI)
 
-| Imię i nazwisko     | Rola wiodąca                         | Login GitHub         | Zastępstwo     |
-| ------------------- | ------------------------------------ | -------------------- | -------------- |
-| Magdalena Wawryniuk | Project Manager                      | `@suzumeyu`          | Do uzgodnienia |
-| Maciej Wasilewski   | Analityk Biznesowy                   | `@maciej-wasilewski` | Do uzgodnienia |
-| Arkadiusz Połaski   | Architekt Systemu                    | `@Arecki-ship-it`    | Do uzgodnienia |
-| Malwina Łukasiewicz | Projektantka Danych i Bezpieczeństwa | `@malwlukasi`        | Do uzgodnienia |
-| Jan Fabisiak        | QA / Tech Writer                     | `@jfabis`            | Do uzgodnienia |
+| Imię i nazwisko     | Rola wiodąca                         | Login GitHub         | Zastępstwo          |
+| ------------------- | ------------------------------------ | -------------------- | ------------------- |
+| Magdalena Wawryniuk | Project Manager                      | `@suzumeyu`          | Malwina Łukasiewicz |
+| Maciej Wasilewski   | Analityk Biznesowy                   | `@maciej-wasilewski` | Jan Fabisiak        |
+| Arkadiusz Połaski   | Architekt Systemu                    | `@Arecki-ship-it`    | Magdalena Wawryniuk |
+| Malwina Łukasiewicz | Projektantka Danych i Bezpieczeństwa | `@malwlukasi`        | Maciej Wasilewski   |
+| Jan Fabisiak        | QA / Tech Writer                     | `@jfabis`            | Arkadiusz Połaski   |
 
 ### Macierz RACI
 
