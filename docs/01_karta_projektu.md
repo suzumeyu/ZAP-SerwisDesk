@@ -78,33 +78,43 @@ Wpływ i zainteresowanie podano w skali N (niski), Ś (średni), W (wysoki). Udz
 
 ## 1.4. Skład zespołu projektowego i macierz odpowiedzialności (RACI)
 
-**Do uzupełnienia skład zespołu po spotkaniu z zespołem**
+## 1.4. Skład zespołu projektowego i macierz odpowiedzialności (RACI)
 
-| Imię i nazwisko     | Rola wiodąca                       | Login GitHub | Zastępstwo |
-| ------------------- | ---------------------------------- | ------------ | ---------- |
-| Magdalena Wawryniuk | Project Manager                    | `@suzumeyu`  | [ ]        |
-| [ ]                 | Analityk Biznesowy                 | @[ ]         | [ ]        |
-| [ ]                 | Architekt Systemu                  | @[ ]         | [ ]        |
-| [ ]                 | Projektant Danych i Bezpieczeństwa | @[ ]         | [ ]        |
-| [ ]                 | QA / Tech Writer                   | @[ ]         | [ ]        |
+| Imię i nazwisko     | Rola wiodąca                         | Login GitHub         | Zastępstwo     |
+| ------------------- | ------------------------------------ | -------------------- | -------------- |
+| Magdalena Wawryniuk | Project Manager                      | `@suzumeyu`          | Do uzgodnienia |
+| Maciej Wasilewski   | Analityk Biznesowy                   | `@maciej-wasilewski` | Do uzgodnienia |
+| Arkadiusz Połaski   | Architekt Systemu                    | `@Arecki-ship-it`    | Do uzgodnienia |
+| Malwina Łukasiewicz | Projektantka Danych i Bezpieczeństwa | `@malwlukasi`        | Do uzgodnienia |
+| Jan Fabisiak        | QA / Tech Writer                     | `@jfabis`            | Do uzgodnienia |
 
-**Macierz RACI** — R: wykonuje · A: odpowiada (dokładnie jedno w wierszu) · C: konsultowany · I: informowany
+### Macierz RACI
 
-**Do uzupełnienia macierz RACI po spotkaniu z zespołem**
+**R** wykonuje zadanie, **A** odpowiada za jego wynik, **C** jest konsultowany, a **I** otrzymuje informacje o postępie. **A/R** oznacza, że ta sama osoba wykonuje zadanie i odpowiada za wynik. Każdy wiersz ma dokładnie jedno `A` lub `A/R`.
 
-| Zadanie / produkt                           | [Osoba 1] | [Osoba 2] | [Osoba 3] | [Osoba 4] | [Osoba 5] |
-| ------------------------------------------- | :-------: | :-------: | :-------: | :-------: | :-------: |
-| Rozdz. 1 — Karta projektu                   |    A/R    |     C     |     I     |     I     |     C     |
-| Rozdz. 2 — Wymagania (FR)                   |     C     |    A/R    |     C     |     I     |     R     |
-| Rozdz. 2 — Wymagania (NFR)                  |     I     |     R     |     C     |     C     |     A     |
-| Rozdz. 2 — Diagramy procesów                |     I     |    A/R    |     C     |     I     |     C     |
-| Rozdz. 3 — Architektura i ADR               |     I     |     C     |    A/R    |     C     |     C     |
-| Rozdz. 4 — ERD i słownik danych             |     I     |     C     |     C     |    A/R    |     I     |
-| Rozdz. 4 — Sekwencje i API                  |     I     |     C     |    A/R    |     R     |     C     |
-| Rozdz. 5 — Bezpieczeństwo i eksploatacja    |     I     |     I     |     C     |    A/R    |     C     |
-| Rozdz. 6 — Macierz śledzenia                |     I     |     C     |     C     |     C     |    A/R    |
-| Integracja dokumentu i PDF                  |     C     |     I     |     I     |     I     |    A/R    |
-| Harmonogram, Issues, kontakt z Zamawiającym |    A/R    |     I     |     I     |     I     |     I     |
-| Prezentacja i obrona                        |     A     |     R     |     R     |     R     |     R     |
+| Zadanie / produkt                                    | Magdalena | Maciej | Arkadiusz | Malwina | Jan |
+| ---------------------------------------------------- | :-------: | :----: | :-------: | :-----: | :-: |
+| Rozdz. 1 — Karta projektu i RACI                     |    A/R    |   C    |     C     |    C    |  C  |
+| Rozdz. 2 — Aktorzy i macierz uprawnień               |     I     |   C    |     I     |   A/R   |  C  |
+| Rozdz. 2 — Wymagania funkcjonalne i User Stories     |     R     |  A/R   |     R     |    R    |  R  |
+| Rozdz. 2 — Wymagania niefunkcjonalne                 |     I     |   C    |     C     |    C    | A/R |
+| Rozdz. 2 — Diagram przyjęcia i przydziału zgłoszenia |     I     |  A/R   |     C     |    C    |  C  |
+| Rozdz. 2 — Diagram monitorowania SLA i eskalacji     |     I     |   C    |    A/R    |    C    |  C  |
+| Rozdz. 3 — Architektura i ADR                        |     I     |   C    |    A/R    |    C    |  C  |
+| Rozdz. 4 — ERD i słownik danych                      |     I     |   C    |     C     |   A/R   |  I  |
+| Rozdz. 4 — Sekwencje i API                           |     I     |   C    |    A/R    |    R    |  C  |
+| Rozdz. 5 — Bezpieczeństwo i eksploatacja             |     I     |   I    |     C     |   A/R   |  C  |
+| Rozdz. 6 — Macierz śledzenia wymagań                 |     I     |   C    |     C     |    C    | A/R |
+| Końcowy przegląd rozdziałów 1–2                      |     C     |   C    |     C     |    C    | A/R |
+| Integracja dokumentu i przygotowanie PDF             |     C     |   I    |     I     |    I    | A/R |
+| Harmonogram, Issues i kontakt z Zamawiającym         |    A/R    |   I    |     I     |    I    |  I  |
+| Publikacja tagów i wydań                             |    A/R    |   I    |     I     |    I    |  C  |
+| Prezentacja i obrona                                 |     A     |   R    |     R     |    R    |  R  |
 
-**Zasady współpracy zespołu.** Zadania zapisujemy w GitHub Issues i śledzimy na tablicy ZAP-SerwisDesk – plan prac. Zmiany w dokumentacji zgłaszamy przez Pull Request z co najmniej jedną recenzją innej osoby z zespołu. Proponowany czas na recenzję wynosi 48 godzin. Decyzje dotyczące reguł biznesowych potwierdza Zamawiający, a ustalenia zapisujemy w powiązanym Issue. Komunikujemy się przez WhatsApp na dedykowanej grupie utworzonej stricte pod projekt. Termin cyklicznego spotkania online **uzupełnimy po uzgodnieniu w zespole**.
+### Zasady współpracy zespołu
+
+Zadania zapisujemy w GitHub Issues i śledzimy na tablicy „ZAP-SerwisDesk – plan prac”. Każde zadanie ma osobę prowadzącą. Gdy pracuje nad nim kilka osób, zapisujemy w Issue, kto przygotowuje poszczególne części.
+
+Zmiany w dokumentacji zgłaszamy przez Pull Request. Autor wskazuje recenzenta, a do scalenia potrzebna jest co najmniej jedna akceptacja innej osoby z zespołu. Na recenzję mamy 48 godzin od zgłoszenia PR-a. W opisie PR-a kończącego zadanie wpisujemy `Closes #NN`. Reguły biznesowe potwierdza Zamawiający, a ustalenia zapisujemy w powiązanym Issue.
+
+Komunikacja i spotkania online odbywają się na grupie projektu na WhatsAppie. Tam uzgadniamy terminy spotkań i zgłaszamy blokady. Kolejne spotkanie, poświęcone przeglądowi wymagań, planujemy na 2 lub 3 stycznia 2027 r. Dokładny dzień i godzinę ustalimy na WhatsAppie. Magdalena Wawryniuk sporządza notatki ze spotkań i dodaje je jako komentarze do [#6 „Spotkania zespołu”](https://github.com/suzumeyu/ZAP-SerwisDesk/issues/6).
