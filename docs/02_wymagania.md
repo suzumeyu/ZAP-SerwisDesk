@@ -79,7 +79,7 @@ flowchart TD
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
 | FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
-| FR-02 | Rejestracja reklamacji z e-maila | Jako pracownik obsługi chcę rejestrować reklamacje otrzymane pocztą elektroniczną, aby wszystkie reklamacje były dostępne w jednym systemie. | ACT-03 | Must | | MOD-01 |
+| FR-02 | Rejestracja reklamacji z e-maila | Jako klient chcę, aby reklamacja wysłana przeze mnie e-mailem była automatycznie rejestrowana w systemie, abym otrzymał potwierdzenie jej przyjęcia wraz z numerem referencyjnym. | ACT-02 | Must | | MOD-01 |
 | FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | | MOD-03 |
 | FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | MOD-02 |
 | FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | MOD-04 |
@@ -91,45 +91,68 @@ flowchart TD
 
 ### Kryteria akceptacji
 
+
 #### FR-01: Rejestracja zgłoszenia przez WWW
 
 - **Given** Klient ma otwarty formularz zgłoszeniowy.
-- **When** Klient uzupełnia wymagane pola i wysyła formularz.
-- **Then** System zapisuje zgłoszenie, wyświetla jego unikalny numer referencyjny oraz potwierdzenie przyjęcia.
+- **When** Klient wybiera kategorię zgłoszenia, uzupełnia wymagane pola i wysyła formularz.
+- **Then** System zapisuje zgłoszenie wraz z wybraną kategorią, wyświetla jego unikalny numer referencyjny oraz potwierdzenie przyjęcia.
 
 *Scenariusz błędu:*
 
-- **Given** Klient nie uzupełnił wymaganego pola formularza.
+- **Given** Klient nie uzupełnił wszystkich wymaganych pól formularza.
 - **When** Klient próbuje wysłać formularz.
-- **Then** System wyświetla komunikat o brakujących danych i nie rejestruje zgłoszenia.
+- **Then** System blokuje wysłanie formularza i wskazuje pola wymagające uzupełnienia. Klient może wrócić do edycji formularza lub zrezygnować ze zgłoszenia.
+
+*Scenariusz rezygnacji:*
+
+- **Given** Klient wypełnia formularz zgłoszeniowy.
+- **When** Klient rezygnuje przed wysłaniem formularza.
+- **Then** System nie rejestruje zgłoszenia.
+
+**Do potwierdzenia:** Sposób ustalania typu sprawy w przypadku zgłoszeń przesyłanych przez formularz WWW.
 
 #### FR-02: Rejestracja reklamacji z e-maila
 
-- **Given** Pracownik obsługi otrzymał wiadomość e-mail zawierającą reklamację klienta.
-- **When** Pracownik wprowadza dane reklamacji do systemu i zatwierdza formularz.
-- **Then** System zapisuje reklamację, nadaje jej unikalny numer, wyświetla ją na liście spraw oraz wysyła klientowi wiadomość e-mail z potwierdzeniem przyjęcia reklamacji i jej numerem.
+- **Given** System odbiera wiadomości e-mail z dedykowanej skrzynki pocztowej.
+- **When** Wpływa nowa reklamacja klienta.
+- **Then** System automatycznie rejestruje reklamację, nadaje jej unikalny numer, wyświetla ją na liście spraw oraz wysyła klientowi potwierdzenie przyjęcia wraz z numerem reklamacji.
 
+*Scenariusz kategoryzacji:*
 
-*Scenariusz błędu:*
+- **Given** Reklamacja została automatycznie zarejestrowana i zawiera informacje potrzebne do ustalenia typu i kategorii.
+- **When** Pracownik obsługi analizuje reklamację i określa jej typ oraz kategorię.
+- **Then** System zapisuje typ i kategorię reklamacji.
 
-- **Given** Wiadomość e-mail nie zawiera wszystkich wymaganych danych do rejestracji reklamacji.
-- **When** Pracownik próbuje zarejestrować reklamację bez uzupełnienia brakujących danych.
-- **Then** System wyświetla komunikat o brakujących danych i nie zapisuje reklamacji.
+*Scenariusz brakujących informacji:*
 
-**Założenie – Do potwierdzenia:** Obecnie przyjęto ręczną rejestrację reklamacji otrzymanych e-mailem przez pracownika obsługi. Sposób rejestracji (ręczny lub automatyczny) wymaga potwierdzenia przez Zamawiającego.
+- **Given** Zarejestrowana reklamacja nie zawiera wszystkich informacji potrzebnych do jej dalszej obsługi.
+- **When** Pracownik obsługi kontaktuje się z klientem w celu uzupełnienia brakujących informacji.
+- **Then** Reklamacja pozostaje otwarta w systemie i oczekuje na uzupełnienie danych.
 
+**Ustalenie:** Przyjęto automatyczną rejestrację reklamacji otrzymanych e-mailem. Pracownik obsługi odpowiada za ustalenie typu i kategorii zarejestrowanej sprawy.
 
 #### FR-03: Automatyczne przypisanie sprawy do grupy wsparcia
 
-- **Given** W systemie istnieje reguła przypisania odpowiadająca typowi i kategorii sprawy.
-- **When** Sprawa zostaje zarejestrowana z odpowiednim typem i kategorią.
-- **Then** System automatycznie przypisuje sprawę do właściwej grupy wsparcia.
+- **Given** W systemie znajduje się zarejestrowana sprawa o określonym typie i kategorii, dla których istnieje pasująca reguła przydziału.
+- **When** System sprawdza reguły przydziału po ustaleniu typu i kategorii sprawy.
+- **Then** System automatycznie przypisuje sprawę do odpowiedniej grupy wsparcia.
 
 *Scenariusz alternatywny:*
 
-- **Given** Nie istnieje reguła przypisania odpowiadająca danej sprawie.
-- **When** Sprawa zostaje zarejestrowana.
+- **Given** Typ i kategoria sprawy są znane, ale w systemie nie istnieje pasująca reguła przydziału.
+- **When** System sprawdza reguły przydziału.
 - **Then** System przekazuje sprawę do kolejki weryfikacji.
+
+*Scenariusz ręcznego przydziału:*
+
+- **Given** Sprawa znajduje się w kolejce weryfikacji.
+- **When** Pracownik obsługi analizuje sprawę i wybiera właściwą grupę wsparcia.
+- **Then** System przypisuje sprawę do wybranej grupy i usuwa ją z kolejki weryfikacji.
+
+**Uwaga:** W przypadku zgłoszeń przez WWW sprawdzenie reguł przydziału może nastąpić bezpośrednio po rejestracji, jeśli typ i kategoria są już znane. W przypadku reklamacji otrzymanych e-mailem następuje ono po kategoryzacji przez pracownika.
+
+**Do potwierdzenia:** Sposób organizacji kolejki weryfikacji – jedna wspólna kolejka lub osobne kolejki zależne od rodzaju sprawy (P-02, Issue #8).
 
 #### FR-04: Zmiana statusu sprawy
 
