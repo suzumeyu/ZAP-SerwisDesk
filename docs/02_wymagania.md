@@ -12,11 +12,90 @@ NFR bez liczby i warunków pomiaru; diagram bez ścieżki błędu; inne nazwy ak
 
 | ID | Aktor | Opis | Kluczowe uprawnienia | Interesariusz |
 |---|---|---|---|---|
-| ACT-01 | [Gość] | [niezalogowany użytkownik] | [przeglądanie oferty] | INT-02 |
-| ACT-02 | [Klient] | [ ] | [ ] | INT-02 |
-| ACT-03 | [Pracownik obsługi] | [ ] | [ ] | INT-03 |
-| ACT-04 | [Administrator] | [ ] | [zarządzanie kontami i słownikami] | INT-04 |
-| ACT-05 | [System zewnętrzny — np. bramka płatności] | aktor systemowy | [ ] | INT-05 |
+| ACT-01 | Gość | Niezalogowany użytkownik systemu. | Dostęp do publicznego formularza zgłoszeniowego – do potwierdzenia. | INT-02 |
+| ACT-02 | Klient | Klient dystrybutora zgłaszający usterkę lub reklamację. | Zgłaszanie spraw przez WWW i e-mail, uzupełnianie informacji dotyczących własnej sprawy, otrzymywanie odpowiedzi i powiadomień. | INT-02 |
+| ACT-03 | Pracownik obsługi | Pracownik działu obsługi posprzedażowej odpowiedzialny za weryfikację i prowadzenie spraw. | Podgląd spraw w zakresie posiadanych uprawnień, kategoryzacja, zmiana statusu, komunikacja z klientem i monitorowanie SLA. | INT-03 |
+| ACT-04 | Administrator | Użytkownik odpowiedzialny za administrację techniczną systemem. | Zarządzanie kontami, rolami, kategoriami, grupami wsparcia i parametrami SLA. | INT-04 |
+| ACT-05 | Autoryzowany serwis zewnętrzny | Podmiot realizujący diagnozę lub naprawę poza systemem SerwisDesk. Udział wymaga potwierdzenia. | Przekazywanie uzgodnionych informacji e-mailem, bez bezpośredniego dostępu do aplikacji. | INT-05 |
+| ACT-06 | Kierownik obsługi | Osoba odpowiedzialna za nadzór nad pracą działu obsługi posprzedażowej. | Monitorowanie kolejek, obciążenia grup wsparcia, terminów SLA, raportów i eskalacji. | INT-06 |
+
+Dyrektor operacyjny (INT-01) pełni funkcję sponsora biznesowego. Na obecnym etapie nie przewiduje się dla niego odrębnej roli w systemie.
+
+### Macierz uprawnień
+
+Macierz przedstawia proponowany podział uprawnień aktorów systemu SerwisDesk na podstawie zakresu projektu, wymagań FR-01–FR-05 oraz procesu PROC-01.
+
+| Operacja / funkcjonalność | Gość ACT-01 | Klient ACT-02 | Pracownik ACT-03 | Administrator ACT-04 | Serwis ACT-05 | Kierownik ACT-06 |
+|---|---|---|---|---|---|---|
+| MOD-01 – Złożenie zgłoszenia przez WWW (FR-01) | DP | ✔ | ✖ | ✖ | ✖ | ✖ |
+| MOD-01 – Złożenie reklamacji e-mailem (FR-02) | ✖ | ✔ | ✖ | ✖ | ✖ | ✖ |
+| MOD-02 – Podgląd własnej sprawy w aplikacji | ✖ | DP | ✖ | ✖ | ✖ | ✖ |
+| MOD-02 – Podgląd spraw w zakresie służbowym | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
+| MOD-02 – Zmiana statusu sprawy (FR-04) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
+| MOD-02 – Zamknięcie zgłoszenia serwisowego | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-02 – Rozstrzygnięcie i zamknięcie reklamacji | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-02 – Ponowne otwarcie sprawy | ✖ | DP | DP | ✖ | ✖ | DP |
+| MOD-03 – Ustalenie typu i kategorii sprawy (FR-02) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
+| MOD-03 – Dostęp do kolejki weryfikacji (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-03 – Ręczne przypisanie sprawy do grupy wsparcia (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-03 – Korekta przypisania sprawy z podaniem powodu | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-04 – Monitorowanie terminów SLA (FR-05) | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
+| MOD-04 – Podgląd raportów SLA | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 – Nadzór nad eskalacjami | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-05 – Uzupełnianie informacji dotyczących sprawy przez e-mail | ✖ | Własne | ✖ | ✖ | ✖ | ✖ |
+| MOD-05 – Komunikacja z klientem | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
+| MOD-05 – Podgląd historii sprawy | ✖ | DP | Z1 | ✖ | ✖ | Z2 |
+| MOD-05 – Przekazywanie wyników diagnozy lub naprawy e-mailem | ✖ | ✖ | ✖ | ✖ | DP | ✖ |
+| MOD-06 – Zarządzanie kontami użytkowników | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Nadawanie i odbieranie ról | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Konfiguracja kategorii i grup wsparcia | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Konfiguracja reguł przydziału | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Konfiguracja parametrów SLA | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+
+**Legenda:**
+
+- ✔ – operacja dozwolona w ramach danej roli.
+- ✖ – brak uprawnienia.
+- Własne – operacja dotycząca wyłącznie własnych spraw klienta.
+- Z1 – sprawy przypisane pracownikowi, udostępnione w ramach jego grupy wsparcia lub przekazane mu do weryfikacji zgodnie z posiadanymi uprawnieniami.
+- Z2 – sprawy i dane dotyczące grup nadzorowanych przez kierownika.
+- DP – Do potwierdzenia z Zamawiającym.
+
+Zakresy Z1 i Z2 stanowią propozycję projektową wymagającą potwierdzenia przez Zamawiającego. Nie zakłada się domyślnego dostępu pracownika do wszystkich spraw w systemie.
+
+Automatyczna rejestracja reklamacji, automatyczny przydział spraw, naliczanie SLA i wysyłanie automatycznych powiadomień są operacjami wykonywanymi przez system, zgodnie ze skonfigurowanymi regułami.
+
+Operacje wykonywane za pośrednictwem e-maila nie oznaczają przyznania nadawcy konta ani uprawnień do bezpośredniego dostępu do aplikacji.
+
+### Zasady kontroli dostępu
+
+Przyjęto następujące założenia projektowe dotyczące bezpieczeństwa:
+
+- **RBAC (Role-Based Access Control)** – dostęp do funkcjonalności systemu na podstawie przypisanych ról.
+- **Zasada minimalnych uprawnień (Least Privilege)** – użytkownik otrzymuje wyłącznie uprawnienia niezbędne do realizacji swoich obowiązków.
+- **Domyślna odmowa dostępu (Default Deny)** – operacja jest niedozwolona, jeżeli użytkownik nie posiada wymaganego uprawnienia.
+- **Kontrola dostępu do danych** – system weryfikuje uprawnienia zarówno do wykonywanej operacji, jak i do konkretnej sprawy.
+- **Rozdzielenie obowiązków** – rola administratora nie przyznaje automatycznie dostępu do treści zgłoszeń i reklamacji.
+- **Autoryzacja po stronie serwera** – kontrola uprawnień jest realizowana niezależnie od widoczności funkcji w interfejsie użytkownika.
+- **Audyt operacji** – zmiany statusów, przypisań spraw, ról i konfiguracji podlegają rejestrowaniu.
+
+W przypadku braku odpowiednich uprawnień system odrzuca operację, wyświetla komunikat o braku dostępu i nie modyfikuje danych sprawy, zgodnie ze scenariuszem błędu FR-04.
+
+Szczegółowy model RBAC oraz mechanizmy bezpieczeństwa zostaną opisane w rozdziale 5.
+
+### Reguły biznesowe – Do potwierdzenia
+
+- Możliwość składania zgłoszeń przez formularz WWW bez logowania oraz sposób identyfikacji klienta (FR-01).
+- Możliwość podglądu własnych spraw przez klienta bezpośrednio w aplikacji oraz sposób weryfikacji jego tożsamości.
+- Zakres dostępu pracowników i kierowników do poszczególnych spraw oraz grup wsparcia (ZAL-01).
+- Organizacja kolejki weryfikacji oraz zakres uprawnień do ręcznego przydzielania i korygowania przypisań spraw (FR-03, PROC-01, P-02 w Issue #8).
+- Osoby uprawnione do rozstrzygania i zamykania reklamacji oraz zasady ponownego otwierania spraw przez klienta (FR-04, P-03 w Issue #8, ZAL-01).
+- Zasady naliczania i wstrzymywania SLA oraz obsługi eskalacji (FR-05, P-01 w Issue #8, ZAL-02).
+- Maksymalny czas oczekiwania na uzupełnienie informacji przez klienta i dalsze postępowanie w przypadku braku odpowiedzi (FR-02, PROC-01).
+- Udział autoryzowanego serwisu zewnętrznego oraz zakres przekazywanych mu informacji.
+
+Do czasu potwierdzenia powyższych reguł nie należy przyznawać nieuzgodnionych uprawnień.
+
 
 ## 2.2. Modele procesów biznesowych
 
