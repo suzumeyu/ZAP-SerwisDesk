@@ -26,33 +26,121 @@ Tory (swimlanes) w Mermaid: subgraph na aktora. BPMN z innego narzędzia → źr
 Wzorce: S08 — atlas diagramów.
 -->
 
-### PROC-01: [Nazwa procesu, np. Rezerwacja terminu]
 
-**Wyzwalacz:** [ ] · **Aktorzy:** ACT-02, ACT-03 · **Powiązane wymagania:** FR-01, FR-02, FR-03
+
+### PROC-01: Przyjęcie, rejestracja i przydział zgłoszenia
+
+**Wyzwalacz:** Zgłoszenie sprawy przez formularz WWW lub e-mail.
+**Aktorzy:** ACT-02, ACT-03.
+**Powiązane wymagania:** FR-01, FR-02, FR-03.
 
 ```mermaid
 flowchart TD
+    S([Start]) --> A{Kanał zgłoszenia}
+
     subgraph K["Klient (ACT-02)"]
-        S([Start]) --> A1[Wybiera usługę i termin]
-        A1 --> A2[Potwierdza dane]
+        K1[Wybiera kategorię i wypełnia formularz WWW]
+        K2{Wysłać formularz?}
+        K3{Poprawić dane?}
+        K4[Wysyła reklamację e-mailem]
+        K5[Uzupełnia brakujące informacje]
     end
-    subgraph SYS["System"]
-        A2 --> B1{Termin wolny?}
-        B1 -- tak --> B2[Zapisuje rezerwację<br/>status: NOWA]
-        B1 -- nie --> B3[Wyświetla komunikat<br/>i proponuje inne terminy]
-        B3 --> A1
-        B2 --> B4[Wysyła potwierdzenie e-mail]
-    end
+
     subgraph P["Pracownik obsługi (ACT-03)"]
-        B4 --> C1{Akceptuje?}
-        C1 -- tak --> C2[Zatwierdza rezerwację]
-        C1 -- nie --> C3[Odrzuca z uzasadnieniem]
+        P1[Analizuje zarejestrowaną sprawę]
+        P2{Informacje wystarczające?}
+        P3[Kontaktuje się z klientem]
+        P4[Ustala typ i kategorię sprawy]
+        P5[Przegląda sprawę w kolejce weryfikacji]
+        P6[Wybiera właściwą grupę wsparcia]
     end
-    C2 --> E([Koniec])
-    C3 --> E
+
+    subgraph SYS["System SerwisDesk"]
+        B1[Sprawdza wymagane pola formularza]
+        B2{Dane kompletne?}
+        B3[Blokuje wysłanie i wskazuje brakujące pola]
+        B4[Rejestruje zgłoszenie wraz z kategorią i nadaje numer]
+        B5[Wyświetla potwierdzenie i numer zgłoszenia]
+        B6[Automatycznie rejestruje reklamację i nadaje numer]
+        B7[Wysyła potwierdzenie i numer reklamacji e-mailem]
+        B8[Sprawa pozostaje otwarta i oczekuje na dane]
+        B9[Zapisuje typ i kategorię sprawy]
+        B10{Typ i kategoria znane?}
+        B11[Sprawdza reguły przydziału]
+        B12{Pasująca reguła przydziału?}
+        B13[Automatycznie przypisuje sprawę do grupy wsparcia]
+        B14["Przekazuje do kolejki weryfikacji - organizacja do potwierdzenia"]
+        B15[Przypisuje sprawę do wybranej grupy i usuwa ją z kolejki]
+    end
+
+    A -->|WWW| K1
+    K1 --> K2
+    K2 -->|Tak| B1
+    K2 -->|Nie| X([Rezygnacja - brak rejestracji])
+
+    B1 --> B2
+    B2 -->|Nie| B3
+    B3 --> K3
+    K3 -->|Tak| K1
+    K3 -->|Nie| X
+    B2 -->|Tak| B4
+    B4 --> B5
+    B5 --> B10
+
+    A -->|E-mail| K4
+    K4 --> B6
+    B6 --> B7
+    B7 --> P1
+
+    P1 --> P2
+    P2 -->|Nie| P3
+    P3 --> B8
+    B8 --> K5
+    K5 --> P1
+    P2 -->|Tak| P4
+    P4 --> B9
+    B9 --> B10
+
+    B10 -->|Nie| P1
+    B10 -->|Tak| B11
+    B11 --> B12
+
+    B12 -->|Tak| B13
+    B12 -->|Nie| B14
+    B14 --> P5
+    P5 --> P6
+    P6 --> B15
+
+    B13 --> E([Koniec - sprawa przydzielona])
+    B15 --> E
 ```
 
-**Opis:** [1–3 zdania: co pokazuje diagram, jakie są ścieżki błędów]
+**Opis:** Proces przedstawia przyjęcie i rejestrację zgłoszenia
+przez formularz WWW lub automatyczną rejestrację reklamacji
+otrzymanej e-mailem. W przypadku brakujących danych klient
+może poprawić formularz lub zrezygnować, natomiast
+zarejestrowana reklamacja pozostaje otwarta i oczekuje
+na uzupełnienie informacji. Proces kończy się automatycznym
+lub ręcznym przydzieleniem sprawy do grupy wsparcia albo
+rezygnacją klienta przed rejestracją zgłoszenia
+(FR-01, FR-02, FR-03).
+
+**Założenia – Do potwierdzenia:**
+
+- Sposób ustalania typu sprawy w przypadku zgłoszeń
+  przesyłanych przez formularz WWW (FR-01).
+  W przypadku braku określonego typu przyjęto
+  weryfikację sprawy przez pracownika obsługi.
+- Sposób organizacji kolejki weryfikacji w przypadku
+  braku pasującej reguły przydziału – jedna wspólna
+  kolejka lub osobne kolejki zależne od rodzaju sprawy
+  (FR-03, pytanie P-02 w Issue #8).
+- Zakres uprawnień do kolejki weryfikacji oraz
+  ręcznego przydzielania spraw do grup wsparcia (FR-03).
+- Maksymalny czas oczekiwania na uzupełnienie danych
+  przez klienta oraz sposób dalszego postępowania
+  w przypadku braku odpowiedzi (FR-02).
+
 
 ### PROC-02: [Nazwa procesu]
 
@@ -79,8 +167,8 @@ flowchart TD
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
 | FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
-| FR-02 | Rejestracja reklamacji z e-maila | Jako klient chcę, aby reklamacja wysłana przeze mnie e-mailem była automatycznie rejestrowana w systemie, abym otrzymał potwierdzenie jej przyjęcia wraz z numerem referencyjnym. | ACT-02 | Must | | MOD-01 |
-| FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | | MOD-03 |
+| FR-02 | Rejestracja reklamacji z e-maila | Jako klient chcę, aby reklamacja wysłana przeze mnie e-mailem była automatycznie rejestrowana w systemie, abym otrzymał potwierdzenie jej przyjęcia wraz z numerem referencyjnym. | ACT-02 | Must | PROC-01 | MOD-01 |
+| FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | PROC-01 | MOD-03 |
 | FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | MOD-02 |
 | FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | MOD-04 |
 | FR-06 | [ ] | | | Should | | |
