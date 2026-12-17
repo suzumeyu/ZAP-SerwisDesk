@@ -135,6 +135,11 @@ rezygnacją klienta przed rejestracją zgłoszenia
   braku pasującej reguły przydziału – jedna wspólna
   kolejka lub osobne kolejki zależne od rodzaju sprawy
   (FR-03, pytanie P-02 w Issue #8).
+- Zakres uprawnień do kolejki weryfikacji oraz
+  ręcznego przydzielania spraw do grup wsparcia (FR-03).
+- Maksymalny czas oczekiwania na uzupełnienie danych
+  przez klienta oraz sposób dalszego postępowania
+  w przypadku braku odpowiedzi (FR-02).
 
 
 ### PROC-02: [Nazwa procesu]
