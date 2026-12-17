@@ -161,11 +161,11 @@ flowchart TD
 
 | ID | Tytuł | User Story | Aktor | Priorytet | Proces | Moduł |
 |---|---|---|---|---|---|---|
-| FR-01 | [ ] | Jako [aktor] chcę [akcja], aby [wartość]. | ACT-02 | Must | PROC-01 | MOD-01 |
-| FR-02 | [ ] | Jako … chcę … aby … | | Must | | |
-| FR-03 | [ ] | | | Must | | |
-| FR-04 | [ ] | | | Must | | |
-| FR-05 | [ ] | | | Must | | |
+| FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
+| FR-02 | Rejestracja reklamacji z e-maila | Jako klient chcę, aby reklamacja wysłana przeze mnie e-mailem była automatycznie rejestrowana w systemie, abym otrzymał potwierdzenie jej przyjęcia wraz z numerem referencyjnym. | ACT-02 | Must | | MOD-01 |
+| FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | | MOD-03 |
+| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | MOD-02 |
+| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | MOD-04 |
 | FR-06 | [ ] | | | Should | | |
 | FR-07 | [ ] | | | Should | | |
 | FR-08 | [ ] | | | Should | | |
@@ -174,23 +174,94 @@ flowchart TD
 
 ### Kryteria akceptacji
 
-#### FR-01: [Tytuł]
 
-- **Given** [stan początkowy, np. klient jest zalogowany i termin 12.03 10:00 ma wolne miejsca]
-- **When** [akcja, np. klient wybiera termin i klika „Rezerwuj”]
-- **Then** [oczekiwany wynik, np. system zapisuje rezerwację ze statusem NOWA i wysyła e-mail z numerem rezerwacji]
+#### FR-01: Rejestracja zgłoszenia przez WWW
+
+- **Given** Klient ma otwarty formularz zgłoszeniowy.
+- **When** Klient wybiera kategorię zgłoszenia, uzupełnia wymagane pola i wysyła formularz.
+- **Then** System zapisuje zgłoszenie wraz z wybraną kategorią, wyświetla jego unikalny numer referencyjny oraz potwierdzenie przyjęcia.
 
 *Scenariusz błędu:*
 
-- **Given** [ ]
-- **When** [ ]
-- **Then** [ ]
+- **Given** Klient nie uzupełnił wszystkich wymaganych pól formularza.
+- **When** Klient próbuje wysłać formularz.
+- **Then** System blokuje wysłanie formularza i wskazuje pola wymagające uzupełnienia. Klient może wrócić do edycji formularza lub zrezygnować ze zgłoszenia.
 
-#### FR-02: [Tytuł]
+*Scenariusz rezygnacji:*
 
-- **Given** [ ]
-- **When** [ ]
-- **Then** [ ]
+- **Given** Klient wypełnia formularz zgłoszeniowy.
+- **When** Klient rezygnuje przed wysłaniem formularza.
+- **Then** System nie rejestruje zgłoszenia.
+
+**Do potwierdzenia:** Sposób ustalania typu sprawy w przypadku zgłoszeń przesyłanych przez formularz WWW.
+
+#### FR-02: Rejestracja reklamacji z e-maila
+
+- **Given** System odbiera wiadomości e-mail z dedykowanej skrzynki pocztowej.
+- **When** Wpływa nowa reklamacja klienta.
+- **Then** System automatycznie rejestruje reklamację, nadaje jej unikalny numer, wyświetla ją na liście spraw oraz wysyła klientowi potwierdzenie przyjęcia wraz z numerem reklamacji.
+
+*Scenariusz kategoryzacji:*
+
+- **Given** Reklamacja została automatycznie zarejestrowana i zawiera informacje potrzebne do ustalenia typu i kategorii.
+- **When** Pracownik obsługi analizuje reklamację i określa jej typ oraz kategorię.
+- **Then** System zapisuje typ i kategorię reklamacji.
+
+*Scenariusz brakujących informacji:*
+
+- **Given** Zarejestrowana reklamacja nie zawiera wszystkich informacji potrzebnych do jej dalszej obsługi.
+- **When** Pracownik obsługi kontaktuje się z klientem w celu uzupełnienia brakujących informacji.
+- **Then** Reklamacja pozostaje otwarta w systemie i oczekuje na uzupełnienie danych.
+
+**Ustalenie:** Przyjęto automatyczną rejestrację reklamacji otrzymanych e-mailem. Pracownik obsługi odpowiada za ustalenie typu i kategorii zarejestrowanej sprawy.
+
+#### FR-03: Automatyczne przypisanie sprawy do grupy wsparcia
+
+- **Given** W systemie znajduje się zarejestrowana sprawa o określonym typie i kategorii, dla których istnieje pasująca reguła przydziału.
+- **When** System sprawdza reguły przydziału po ustaleniu typu i kategorii sprawy.
+- **Then** System automatycznie przypisuje sprawę do odpowiedniej grupy wsparcia.
+
+*Scenariusz alternatywny:*
+
+- **Given** Typ i kategoria sprawy są znane, ale w systemie nie istnieje pasująca reguła przydziału.
+- **When** System sprawdza reguły przydziału.
+- **Then** System przekazuje sprawę do kolejki weryfikacji.
+
+*Scenariusz ręcznego przydziału:*
+
+- **Given** Sprawa znajduje się w kolejce weryfikacji.
+- **When** Pracownik obsługi analizuje sprawę i wybiera właściwą grupę wsparcia.
+- **Then** System przypisuje sprawę do wybranej grupy i usuwa ją z kolejki weryfikacji.
+
+**Uwaga:** W przypadku zgłoszeń przez WWW sprawdzenie reguł przydziału może nastąpić bezpośrednio po rejestracji, jeśli typ i kategoria są już znane. W przypadku reklamacji otrzymanych e-mailem następuje ono po kategoryzacji przez pracownika.
+
+**Do potwierdzenia:** Sposób organizacji kolejki weryfikacji – jedna wspólna kolejka lub osobne kolejki zależne od rodzaju sprawy (P-02, Issue #8).
+
+#### FR-04: Zmiana statusu sprawy
+
+- **Given** W systemie znajduje się zarejestrowana sprawa.
+- **When** Pracownik obsługi wybiera nowy dozwolony status i zatwierdza zmianę.
+- **Then** System zapisuje nowy status, wyświetla go w szczegółach sprawy oraz zapisuje zmianę w historii sprawy.
+
+*Scenariusz błędu:*
+
+- **Given** Pracownik obsługi nie posiada uprawnień do zmiany statusu danej sprawy.
+- **When** Pracownik próbuje zmienić jej status.
+- **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i zachowuje dotychczasowy status.
+
+#### FR-05: Kontrola terminu pierwszej odpowiedzi
+
+- **Given** W systemie znajduje się sprawa z określonym terminem pierwszej odpowiedzi.
+- **When** Pracownik obsługi otwiera szczegóły sprawy.
+- **Then** System wyświetla termin pierwszej merytorycznej odpowiedzi oraz informację, czy termin SLA został przekroczony.
+
+
+*Scenariusz przekroczenia terminu:*
+
+- **Given** Termin pierwszej merytorycznej odpowiedzi upłynął, a klient nie otrzymał jeszcze takiej odpowiedzi.
+- **When** Pracownik obsługi otwiera widok szczegółów sprawy.
+- **Then** System wyświetla informację o przekroczeniu terminu pierwszej merytorycznej odpowiedzi.
+
 
 ## 2.4. Wymagania niefunkcjonalne (ISO/IEC 25010)
 
