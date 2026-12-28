@@ -221,21 +221,71 @@ rezygnacją klienta przed rejestracją zgłoszenia
   w przypadku braku odpowiedzi (FR-02).
 
 
-### PROC-02: [Nazwa procesu]
+### PROC-02: Monitorowanie terminu pierwszej odpowiedzi i eskalacja
 
-**Wyzwalacz:** [ ] · **Aktorzy:** [ ] · **Powiązane wymagania:** [ ]
+**Wyzwalacz:** Zarejestrowanie sprawy objętej terminem pierwszej odpowiedzi.
+**Aktorzy:** ACT-03, ACT-06.
+**Powiązane wymagania:** FR-05.
 
 ```mermaid
 flowchart TD
-    S([Start]) --> A[Krok 1]
-    A --> D{Warunek?}
-    D -- tak --> B[Krok 2]
-    D -- nie --> X[Obsługa błędu]
-    B --> E([Koniec])
-    X --> E
+    S([Start - zarejestrowano sprawę objętą SLA]) --> K1
+
+    subgraph SYS["System SerwisDesk"]
+        K1[Rozpoczyna i zapisuje naliczanie SLA - Do potwierdzenia]
+        K2[Wylicza termin pierwszej merytorycznej odpowiedzi]
+        K3{Czy sprawa oczekuje na dane klienta?}
+        K4[Wstrzymuje naliczanie SLA - Do potwierdzenia]
+        K5[Wznawia naliczanie SLA po otrzymaniu danych - Do potwierdzenia]
+        K6{Czy termin pierwszej odpowiedzi minął?}
+        K7[Oznacza sprawę jako przekraczającą termin SLA]
+        K8[Powiadamia kierownika o przekroczeniu terminu]
+        K9{Czy pracownik wysłał pierwszą odpowiedź?}
+        K10[Rejestruje pierwszą odpowiedź i kończy naliczanie SLA]
+        K11[Oznacza sprawę jako obsłużoną w terminie]
+    end
+
+    subgraph P["Pracownik obsługi (ACT-03)"]
+        P1[Przygotowuje pierwszą merytoryczną odpowiedź]
+        P2[Wysyła odpowiedź do klienta]
+    end
+
+    subgraph PR["Kierownik obsługi (ACT-06)"]
+        PR1[Sprawdza sprawę przekraczającą termin]
+        PR2[Przydziela lub pilnie przekierowuje sprawę do pracownika]
+    end
+
+    K1 --> K2
+    K2 --> K3
+    K3 -->|Tak - oczekiwanie na dane klienta| K4
+    K4 --> K5
+    K5 --> K6
+    K3 -->|Nie| K6
+
+    K6 -->|Nie - termin nie minął| P1
+    P1 --> P2
+    P2 --> K9
+    K9 -->|Tak| K10
+    K10 --> K11
+    K11 --> E([Koniec - odpowiedź w terminie])
+
+    K6 -->|Tak - termin przekroczony| K7
+    K7 --> K8
+    K8 --> PR1
+    PR1 --> PR2
+    PR2 --> P1
+    P2 --> K9
+    K9 -->|Tak| K10
+    K10 --> E2([Koniec - eskalacja zakończona po odpowiedzi])
 ```
 
-**Opis:** [ ]
+**Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). W przypadku odpowiedzi przed upływem terminu pracownik obsługi przygotowuje i wysyła odpowiedź, po czym system rejestruje zakończenie licznika. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika, który podejmuje eskalację i ponownie kieruje pracę do pracownika; proces kończy się dopiero po wysłaniu i zarejestrowaniu pierwszej odpowiedzi (FR-05, P-01 w Issue #8).
+
+**Założenia – Do potwierdzenia:**
+
+- Moment rozpoczęcia licznika pierwszej merytorycznej odpowiedzi: od wpłynięcia zgłoszenia czy od rejestracji w systemie (FR-05, P-01 w Issue #8).
+- Sytuacje i momenty wstrzymywania oraz wznawiania licznika, w szczególności podczas oczekiwania na uzupełnienie informacji przez klienta (FR-05, ZAL-02).
+- Progi ostrzegania przed terminem oraz sposób i kanał eskalacji przekraczania terminu (FR-05, ZAL-02).
 
 ## 2.3. Wymagania funkcjonalne (User Stories)
 
