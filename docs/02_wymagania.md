@@ -240,6 +240,7 @@ flowchart TD
         K6{Czy termin pierwszej odpowiedzi minął?}
         K7[Oznacza sprawę jako przekraczającą termin SLA]
         K8[Powiadamia kierownika o przekroczeniu terminu]
+        K9{Czy sprawa była oznaczona jako przekraczająca SLA?}
         K10[Rejestruje pierwszą odpowiedź i kończy naliczanie SLA]
         K11[Oznacza sprawę jako obsłużoną w terminie]
         K12[Rejestruje odpowiedź po eskalacji i kończy naliczanie SLA]
@@ -263,17 +264,18 @@ flowchart TD
     K3 -->|Nie| K6
 
     K6 -->|Nie - termin nie minął| P1
-    P1 --> P2
-    P2 --> K10
-    K10 --> K11
-    K11 --> E([Koniec - odpowiedź w terminie])
-
     K6 -->|Tak - termin przekroczony| K7
     K7 --> K8
     K8 --> PR1
     PR1 --> PR2
     PR2 --> P1
-    P2 --> K12
+
+    P1 --> P2
+    P2 --> K9
+    K9 -->|Nie| K10
+    K10 --> K11
+    K11 --> E([Koniec - odpowiedź w terminie])
+    K9 -->|Tak| K12
     K12 --> E2([Koniec - eskalacja zakończona po odpowiedzi])
 ```
 
