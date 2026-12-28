@@ -240,9 +240,9 @@ flowchart TD
         K6{Czy termin pierwszej odpowiedzi minął?}
         K7[Oznacza sprawę jako przekraczającą termin SLA]
         K8[Powiadamia kierownika o przekroczeniu terminu]
-        K9{Czy pracownik wysłał pierwszą odpowiedź?}
         K10[Rejestruje pierwszą odpowiedź i kończy naliczanie SLA]
         K11[Oznacza sprawę jako obsłużoną w terminie]
+        K12[Rejestruje odpowiedź po eskalacji i kończy naliczanie SLA]
     end
 
     subgraph P["Pracownik obsługi (ACT-03)"]
@@ -264,8 +264,7 @@ flowchart TD
 
     K6 -->|Nie - termin nie minął| P1
     P1 --> P2
-    P2 --> K9
-    K9 -->|Tak| K10
+    P2 --> K10
     K10 --> K11
     K11 --> E([Koniec - odpowiedź w terminie])
 
@@ -274,9 +273,8 @@ flowchart TD
     K8 --> PR1
     PR1 --> PR2
     PR2 --> P1
-    P2 --> K9
-    K9 -->|Tak| K10
-    K10 --> E2([Koniec - eskalacja zakończona po odpowiedzi])
+    P2 --> K12
+    K12 --> E2([Koniec - eskalacja zakończona po odpowiedzi])
 ```
 
 **Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). W przypadku odpowiedzi przed upływem terminu pracownik obsługi przygotowuje i wysyła odpowiedź, po czym system rejestruje zakończenie licznika. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika, który podejmuje eskalację i ponownie kieruje pracę do pracownika; proces kończy się dopiero po wysłaniu i zarejestrowaniu pierwszej odpowiedzi (FR-05, P-01 w Issue #8).
