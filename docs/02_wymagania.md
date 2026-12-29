@@ -240,10 +240,10 @@ flowchart TD
         K6{Czy termin pierwszej odpowiedzi minął?}
         K7[Oznacza sprawę jako przekraczającą termin SLA]
         K8[Powiadamia kierownika o przekroczeniu terminu]
-        K9{Czy sprawa była oznaczona jako przekraczająca SLA?}
+        K9{Czy rzeczywisty czas wysłania mieści się w terminie SLA?}
         K10[Rejestruje pierwszą odpowiedź i kończy naliczanie SLA]
         K11[Oznacza sprawę jako obsłużoną w terminie]
-        K12[Rejestruje odpowiedź po eskalacji i kończy naliczanie SLA]
+        K12[Rejestruje odpowiedź po terminie SLA i kończy naliczanie SLA]
     end
 
     subgraph P["Pracownik obsługi (ACT-03)"]
@@ -253,7 +253,7 @@ flowchart TD
 
     subgraph PR["Kierownik obsługi (ACT-06)"]
         PR1[Sprawdza sprawę przekraczającą termin]
-        PR2[Przydziela lub pilnie przekierowuje sprawę do pracownika]
+        PR2[Przydziela lub pilnie przekierowuje sprawę do pracownika - Do potwierdzenia]
     end
 
     K1 --> K2
@@ -264,6 +264,7 @@ flowchart TD
     K3 -->|Nie| K6
 
     K6 -->|Nie - termin nie minął| P1
+    P1 -.->|Monitorowanie w trakcie pracy| K6
     K6 -->|Tak - termin przekroczony| K7
     K7 --> K8
     K8 --> PR1
@@ -272,14 +273,14 @@ flowchart TD
 
     P1 --> P2
     P2 --> K9
-    K9 -->|Nie| K10
+    K9 -->|Tak - brak przekroczenia| K10
     K10 --> K11
     K11 --> E([Koniec - odpowiedź w terminie])
-    K9 -->|Tak| K12
-    K12 --> E2([Koniec - eskalacja zakończona po odpowiedzi])
+    K9 -->|Nie - przekroczono SLA lub była eskalacja| K12
+    K12 --> E2([Koniec - obsługa zakończona po terminie SLA])
 ```
 
-**Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). W przypadku odpowiedzi przed upływem terminu pracownik obsługi przygotowuje i wysyła odpowiedź, po czym system rejestruje zakończenie licznika. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika, który podejmuje eskalację i ponownie kieruje pracę do pracownika; proces kończy się dopiero po wysłaniu i zarejestrowaniu pierwszej odpowiedzi (FR-05, P-01 w Issue #8).
+**Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). Termin jest monitorowany również w trakcie przygotowywania odpowiedzi przez pracownika obsługi (ACT-03). Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika (ACT-06), który podejmuje eskalację oraz – w zakresie uprawnień oznaczonym jako „Do potwierdzenia” (sekcja 2.1) – przydziela lub pilnie przekierowuje sprawę do pracownika. Po wysłaniu pierwszej odpowiedzi system kończy naliczanie SLA i weryfikuje dotrzymanie terminu na podstawie rzeczywistego czasu wysłania oraz historii eskalacji (FR-05, P-01 w Issue #8).
 
 **Założenia – Do potwierdzenia:**
 
