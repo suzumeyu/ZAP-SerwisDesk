@@ -280,13 +280,14 @@ flowchart TD
     K12 --> E2([Koniec - obsługa zakończona po terminie SLA])
 ```
 
-**Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). Termin jest monitorowany również w trakcie przygotowywania odpowiedzi przez pracownika obsługi (ACT-03). Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika (ACT-06), który podejmuje eskalację oraz – w zakresie uprawnień oznaczonym jako „Do potwierdzenia” (sekcja 2.1) – przydziela lub pilnie przekierowuje sprawę do pracownika. Po wysłaniu pierwszej odpowiedzi system kończy naliczanie SLA i weryfikuje dotrzymanie terminu na podstawie rzeczywistego czasu wysłania oraz historii eskalacji (FR-05, P-01 w Issue #8).
+**Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). Termin jest monitorowany również w trakcie przygotowywania odpowiedzi przez pracownika obsługi (ACT-03). W przypadku odpowiedzi wysłanej w terminie system rejestruje zakończenie licznika i oznacza sprawę jako obsłużoną w terminie. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika (ACT-06), który podejmuje eskalację oraz – w zakresie uprawnień oznaczonym jako „Do potwierdzenia” (sekcja 2.1) – przydziela lub pilnie przekierowuje sprawę do pracownika. Po wysłaniu pierwszej odpowiedzi system kończy naliczanie SLA i weryfikuje dotrzymanie terminu na podstawie rzeczywistego czasu wysłania oraz wcześniejszego oznaczenia eskalacji (FR-05, P-01 w Issue #8).
 
 **Założenia – Do potwierdzenia:**
 
 - Moment rozpoczęcia licznika pierwszej merytorycznej odpowiedzi: od wpłynięcia zgłoszenia czy od rejestracji w systemie (FR-05, P-01 w Issue #8).
 - Sytuacje i momenty wstrzymywania oraz wznawiania licznika, w szczególności podczas oczekiwania na uzupełnienie informacji przez klienta (FR-05, ZAL-02).
 - Progi ostrzegania przed terminem oraz sposób i kanał eskalacji przekraczania terminu (FR-05, ZAL-02).
+- Zakres uprawnień kierownika obsługi (ACT-06) do ręcznego przydzielania oraz pilnego przekierowywania spraw (sekcja 2.1 – macierz uprawnień).
 
 ## 2.3. Wymagania funkcjonalne (User Stories)
 
