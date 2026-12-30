@@ -39,9 +39,12 @@ Macierz przedstawia proponowany podział uprawnień aktorów systemu SerwisDesk 
 | MOD-03 – Dostęp do kolejki weryfikacji (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
 | MOD-03 – Ręczne przypisanie sprawy do grupy wsparcia (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
 | MOD-03 – Korekta przypisania sprawy z podaniem powodu (FR-11) | ✖ | ✖ | DP | ✖ | ✖ | DP |
-| MOD-04 – Monitorowanie terminów SLA (FR-05, FR-10) | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
-| MOD-04 – Podgląd raportów SLA (FR-13) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
-| MOD-04 – Nadzór nad eskalacjami (FR-12) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 - Monitorowanie terminu pierwszej odpowiedzi (FR-05) | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
+| MOD-04 - Monitorowanie terminu rozwiązania sprawy (FR-10) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 - Generowanie i podgląd raportów (FR-13) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 - Eksport raportów (FR-13) | ✖ | ✖ | ✖ | ✖ | ✖ | DP |
+| MOD-04 - Nadzór nad eskalacjami (FR-12) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 - Inicjowanie eskalacji (FR-12) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
 | MOD-05 – Uzupełnianie informacji dotyczących sprawy przez e-mail | ✖ | Własne | ✖ | ✖ | ✖ | ✖ |
 | MOD-05 – Komunikacja z klientem (FR-06) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
 | MOD-05 – Podgląd historii sprawy | ✖ | DP | Z1 | ✖ | ✖ | Z2 |
@@ -277,7 +280,7 @@ flowchart TD
     K10 --> K11
     K11 --> E([Koniec - odpowiedź w terminie])
     K9 -->|Nie - przekroczono SLA lub była eskalacja| K12
-    K12 --> E2([Koniec - pierwsza odpowiedź po terminie SLA])
+    K12 --> E2([Koniec - obsługa zakończona po terminie SLA])
 ```
 
 **Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). Termin jest monitorowany również w trakcie przygotowywania odpowiedzi przez pracownika obsługi (ACT-03). W przypadku odpowiedzi wysłanej w terminie system rejestruje zakończenie licznika i oznacza sprawę jako obsłużoną w terminie. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika (ACT-06), który podejmuje eskalację oraz – w zakresie uprawnień oznaczonym jako „Do potwierdzenia” (sekcja 2.1) – przydziela lub pilnie przekierowuje sprawę do pracownika. Po wysłaniu pierwszej odpowiedzi system kończy naliczanie SLA i weryfikuje dotrzymanie terminu na podstawie rzeczywistego czasu wysłania oraz wcześniejszego oznaczenia eskalacji (FR-05, P-01 w Issue #8).
