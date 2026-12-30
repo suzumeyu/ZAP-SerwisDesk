@@ -401,17 +401,102 @@ flowchart TD
 
 ## 2.4. Wymagania niefunkcjonalne (ISO/IEC 25010)
 
-<!--
-Charakterystyki ISO/IEC 25010: przydatność funkcjonalna, wydajność, kompatybilność, użyteczność (interaction capability),
-niezawodność, bezpieczeństwo, utrzymywalność, przenaszalność (flexibility), [w wersji 2023 także: safety].
-Każde NFR: wartość + jednostka + warunki + sposób weryfikacji. ZŁE: "System ma być szybki". DOBRE: poniżej.
--->
+Sekcja zawiera osiem wymagań niefunkcjonalnych (NFR-01…NFR-08) obejmujących sześć charakterystyk ISO/IEC 25010: wydajność, niezawodność, bezpieczeństwo, użyteczność, utrzymywalność i kompatybilność. Wymagania opisują sposób działania całego systemu, a odwołania do modułów (MOD-xx), aktorów (ACT-xx) i założeń (ZAL-xx) wskazują, gdzie dane wymaganie ma zastosowanie.
 
-| ID | Charakterystyka ISO 25010 | Wymaganie (mierzalne) | Sposób weryfikacji (cz. 2) | Priorytet |
+Wartości liczbowe są propozycją zespołu. Pozycje wymagające decyzji Zamawiającego oznaczono jako **Do potwierdzenia** i zebrano w zestawieniu na końcu sekcji. Każde wymaganie można sprawdzić na środowisku testowym, bez zaglądania do wnętrza systemu, i każde ma jeden dominujący sposób weryfikacji.
+
+### Zestawienie
+
+| ID | Charakterystyka ISO/IEC 25010 | Wartość docelowa (skrót) | Sposób weryfikacji | Priorytet |
 |---|---|---|---|---|
-| NFR-01 | Wydajność — czas odpowiedzi | [95% żądań wyszukiwania terminów obsłużonych w < 500 ms przy 100 równoczesnych użytkownikach] | [test obciążeniowy] | Must |
-| NFR-02 | Bezpieczeństwo — poufność | [hasła przechowywane wyłącznie jako skrót Argon2id; komunikacja wyłącznie TLS 1.2+] | [przegląd konfiguracji] | Must |
-| NFR-03 | Niezawodność — dostępność | [dostępność ≥ 99,5% w miesiącu, poza oknem serwisowym nd. 2:00–4:00] | [monitoring] | Should |
-| NFR-04 | Użyteczność — dostępność cyfrowa | [interfejs zgodny z WCAG 2.1 na poziomie AA] | [audyt narzędziem + test manualny] | Must |
-| NFR-05 | Utrzymywalność | [ ] | [ ] | |
-| NFR-06 | Przenaszalność / kompatybilność | [np. obsługa 2 ostatnich wersji Chrome, Firefox, Edge, Safari] | [ ] | |
+| NFR-01 | Wydajność — czas odpowiedzi | 95% żądań ≤ 2,0 s przy 50 równoczesnych pracownikach i 50 000 spraw | test wydajnościowy, pomiar percentyli z monitoringu | Must |
+| NFR-02 | Wydajność — przepustowość przyjęcia zgłoszeń | 99% wiadomości zarejestrowanych ≤ 5 min; szczyt 200 zgłoszeń na godzinę bez utraty | test obciążeniowy skrzynki, porównanie liczby wiadomości i spraw | Must |
+| NFR-03 | Niezawodność — dostępność i ciągłość działania | dostępność ≥ 99,0% w oknie 6:00–22:00; RPO ≤ 24 h; RTO ≤ 4 h | monitoring dostępności, próbne odtworzenie kopii, test odcięcia poczty | Should |
+| NFR-04 | Bezpieczeństwo — poufność danych osobowych | TLS 1.2+, hasła jako skrót z solą, sesja 30 min, log dostępu przez 12 miesięcy | przegląd konfiguracji, test wygaśnięcia sesji, przegląd logów | Must |
+| NFR-05 | Bezpieczeństwo — kontrola dostępu i rozliczalność | 0 udanych operacji bez uprawnień; 100% zmian statusu i przypisania z wpisem w historii | testy negatywne do macierzy uprawnień, przegląd historii sprawy | Must |
+| NFR-06 | Użyteczność — dostępność cyfrowa i nauka obsługi | zgodność z WCAG 2.1 AA; pierwsza samodzielna obsługa sprawy ≤ 5 min | audyt narzędziem, test manualny z 5 osobami | Should |
+| NFR-07 | Utrzymywalność — konfiguracja i wdrożenie | wdrożenie ≤ 30 min przez jedną osobę; testy ≥ 60% logiki biznesowej | przegląd repozytorium, próbne wdrożenie na środowisku testowym | Should |
+| NFR-08 | Kompatybilność — przeglądarki i wymiana danych | 2 ostatnie wersje Chrome, Firefox, Edge, Safari; ekran od 360 px; eksport CSV i XLSX | test na macierzy przeglądarek, otwarcie eksportu w arkuszu | Should |
+
+### Wymagania szczegółowe
+
+#### NFR-01: Czas odpowiedzi widoków roboczych
+
+- **Charakterystyka ISO/IEC 25010:** wydajność (zachowanie czasowe).
+- **Treść wymagania:** listy i szczegóły spraw muszą otwierać się bez oczekiwania ze strony pracownika obsługi, również wtedy, gdy w systemie jest wiele spraw, a z listy korzysta jednocześnie cała grupa wsparcia (MOD-02).
+- **Miara:** 95. percentyl czasu odpowiedzi żądania dla widoku listy spraw (strona do 50 spraw, filtry: status, grupa wsparcia, termin) oraz dla widoku szczegółów sprawy.
+- **Wartość docelowa i warunki:** ≤ 2,0 s dla 95% żądań i ≤ 5,0 s dla 99% żądań, przy 50 jednocześnie zalogowanych pracownikach obsługi i 50 000 spraw w bazie. *(Do potwierdzenia — skala danych i liczba jednocześnie pracujących osób.)*
+- **Sposób weryfikacji:** test wydajnościowy na środowisku testowym z danymi o zadanej skali (generator danych) oraz pomiar percentyli czasu odpowiedzi z monitoringu po wdrożeniu.
+- **Priorytet:** Must.
+
+#### NFR-02: Przepustowość przyjęcia zgłoszeń
+
+- **Charakterystyka ISO/IEC 25010:** wydajność (wykorzystanie zasobów, przepustowość).
+- **Treść wymagania:** sprawy przychodzące oboma kanałami wejściowymi (formularz WWW — FR-01, skrzynka e-mail — FR-02; MOD-01, PROC-01) muszą być rejestrowane automatycznie, bez ręcznego działania pracownika, także w szczycie zgłoszeń.
+- **Miara:** czas od odebrania wiadomości e-mail do pojawienia się sprawy na liście spraw; liczba zgłoszeń przyjętych bez błędu w ciągu godziny.
+- **Wartość docelowa i warunki:** ≤ 5 min dla 99% wiadomości; brak utraty zgłoszeń przy szczycie 200 zgłoszeń na godzinę i skrzynce z 10 000 wiadomości. *(Do potwierdzenia — oczekiwana liczba zgłoszeń w szczycie.)*
+- **Sposób weryfikacji:** test z wygenerowanym obciążeniem (200 zgłoszeń na godzinę przez godzinę) oraz kontrola kompletności: liczba wiadomości na skrzynce testowej równa liczbie spraw utworzonych w systemie.
+- **Priorytet:** Must.
+
+#### NFR-03: Dostępność i ciągłość działania
+
+- **Charakterystyka ISO/IEC 25010:** niezawodność (dostępność, odporność na błędy, odtwarzalność).
+- **Treść wymagania:** system musi być dostępny dla pracowników obsługi w godzinach pracy działu, a awaria jednego elementu (bazy danych, usługi aplikacyjnej, usługi pocztowej) nie może zatrzymać pracy nad sprawami już zarejestrowanymi (MOD-01, MOD-02, MOD-05).
+- **Miara:** procent dostępności systemu w miesiącu w oknie pracy działu; RPO (maksymalna dopuszczalna utrata danych); RTO (czas przywrócenia działania po awarii).
+- **Wartość docelowa i warunki:** dostępność ≥ 99,0% miesięcznie w oknie 6:00–22:00 w dni robocze; RPO ≤ 24 h; RTO ≤ 4 h; przy niedostępnej skrzynce e-mail system nadal przyjmuje zgłoszenia z formularza WWW i pozwala pracować na istniejących sprawach. *(Do potwierdzenia — okno pracy działu i progi, ZAL-02.)*
+- **Sposób weryfikacji:** monitoring dostępności i raport miesięczny; próbne odtworzenie kopii zapasowej na środowisku testowym; test z wyłączoną usługą pocztową.
+- **Priorytet:** Should.
+
+#### NFR-04: Poufność danych osobowych
+
+- **Charakterystyka ISO/IEC 25010:** bezpieczeństwo (poufność, rozliczalność).
+- **Treść wymagania:** dane klientów (dane kontaktowe oraz treść zgłoszeń) mogą być dostępne wyłącznie dla osób uprawnionych (ACT-03, ACT-04, ACT-06; macierz uprawnień w punkcie 2.1) i nie mogą być przesyłane ani przechowywane w postaci jawnej (MOD-02, MOD-05).
+- **Miara:** sposób szyfrowania transmisji; sposób przechowywania haseł; czas wygaśnięcia nieaktywnej sesji; zakres i okres przechowywania logów dostępu do danych osobowych.
+- **Wartość docelowa i warunki:** transmisja wyłącznie szyfrowana (TLS 1.2+); hasła wyłącznie jako skrót z solą (Argon2id lub bcrypt); sesja wygasa po 30 min bezczynności; każde wejście w dane osobowe klienta rejestrowane z identyfikatorem osoby i czasem; logi przechowywane 12 miesięcy. *(Do potwierdzenia — okres przechowywania danych i logów oraz tryb usuwania danych klienta.)*
+- **Sposób weryfikacji:** przegląd konfiguracji (TLS, skróty haseł, czas sesji); test praktyczny (wygaśnięcie sesji, brak dostępu po wylogowaniu); przegląd próbki logów dostępu; wykaz danych osobowych przetwarzanych w systemie.
+- **Priorytet:** Must.
+
+#### NFR-05: Kontrola dostępu i rozliczalność zmian
+
+- **Charakterystyka ISO/IEC 25010:** bezpieczeństwo (kontrola dostępu, rozliczalność).
+- **Treść wymagania:** system musi egzekwować uprawnienia zgodnie z macierzą uprawnień (punkt 2.1) — operacja bez wymaganych uprawnień nie może zmienić stanu sprawy ani konfiguracji; zmiany statusu, przypisania i konfiguracji muszą być zapisane w historii z identyfikatorem wykonującej osoby (MOD-02, MOD-03, MOD-06).
+- **Miara:** liczba udanych operacji wykonanych bez wymaganych uprawnień; kompletność wpisów historii zmian.
+- **Wartość docelowa i warunki:** 0 udanych operacji bez uprawnień w zestawie testów negatywnych obejmującym wszystkich aktorów i wszystkie wiersze macierzy uprawnień; 100% zmian statusu, przypisania i konfiguracji ma wpis z autorem i czasem wykonania.
+- **Sposób weryfikacji:** testy negatywne — po jednym przypadku na każdy wiersz macierzy uprawnień; przegląd historii sprawy oraz historii operacji administracyjnych po wykonaniu testów.
+- **Priorytet:** Must.
+
+#### NFR-06: Dostępność cyfrowa i czas nauki obsługi
+
+- **Charakterystyka ISO/IEC 25010:** użyteczność (dostępność cyfrowa, możliwość nauki, spójność).
+- **Treść wymagania:** interfejs musi być obsługiwalny przy użyciu klawiatury i czytelny dla osób ze słabszym wzrokiem, a nowy pracownik obsługi musi wykonać podstawowe czynności bez dodatkowego szkolenia (MOD-01, MOD-02).
+- **Miara:** zgodność z WCAG 2.1 na poziomie AA w zakresie formularzy i komunikatów; czas wykonania zadania „zarejestruj sprawę i zmień jej status” przez osobę korzystającą z systemu po raz pierwszy.
+- **Wartość docelowa i warunki:** brak błędów krytycznych WCAG 2.1 AA (kontrast, etykiety pól, nawigacja klawiaturą, komunikaty o błędach); wykonanie zadania w ≤ 5 min bez instrukcji przez 4 z 5 osób testujących. *(Do potwierdzenia — zakres i termin testu z użytkownikami.)*
+- **Sposób weryfikacji:** audyt automatyczny (narzędzie do sprawdzania dostępności) oraz test manualny z 5 osobami spoza zespołu (obserwacja i pomiar czasu).
+- **Priorytet:** Should.
+
+#### NFR-07: Konfiguracja i wdrożenie bez zmian w kodzie
+
+- **Charakterystyka ISO/IEC 25010:** utrzymywalność (modułowość, łatwość zmian, testowalność).
+- **Treść wymagania:** parametry pracy systemu (kategorie spraw, grupy wsparcia, progi SLA, dane dostępowe do skrzynki pocztowej) muszą być zmieniane przez konfigurację, bez modyfikacji kodu i bez ponownego wdrożenia (MOD-06), a nowa wersja musi dać się wdrożyć według opisanej procedury.
+- **Miara:** liczba parametrów wymagających zmiany w kodzie; czas wdrożenia nowej wersji; udział kodu logiki biznesowej objętego testami automatycznymi.
+- **Wartość docelowa i warunki:** 0 parametrów zmienianych w kodzie; wdrożenie nowej wersji w ≤ 30 min przez jedną osobę na podstawie dokumentacji w repozytorium; testy automatyczne pokrywają ≥ 60% logiki biznesowej.
+- **Sposób weryfikacji:** przegląd repozytorium (parametry konfiguracyjne poza kodem, dokumentacja wdrożenia, testy) oraz próbne wdrożenie nowej wersji na środowisku testowym przez osobę inną niż autor zmiany.
+- **Priorytet:** Should.
+
+#### NFR-08: Kompatybilność przeglądarek i wymiana danych
+
+- **Charakterystyka ISO/IEC 25010:** kompatybilność (współistnienie, wymienialność danych).
+- **Treść wymagania:** system ma działać w typowych przeglądarkach bez instalowania dodatków, również na mniejszych ekranach, a zestawienia mają być przekazywane Zamawiającemu w formacie otwieranym w arkuszu kalkulacyjnym (MOD-04).
+- **Miara:** liczba obsługiwanych przeglądarek i ich wersji; minimalna szerokość ekranu; liczba formatów eksportu zestawień.
+- **Wartość docelowa i warunki:** dwie ostatnie wersje Chrome, Firefox, Edge i Safari; poprawne działanie od 360 px szerokości ekranu; eksport zestawień do CSV i XLSX otwierany w Microsoft Excel i LibreOffice Calc. *(Do potwierdzenia — lista przeglądarek używanych u Zamawiającego i oczekiwany format raportów.)*
+- **Sposób weryfikacji:** test na macierzy przeglądarek i rozdzielczości (lista przypadków) oraz otwarcie wyeksportowanego pliku w obu arkuszach i porównanie wartości z widokiem w systemie.
+- **Priorytet:** Should.
+
+### Do potwierdzenia z Zamawiającym
+
+- **NFR-01** — skala danych i liczba jednocześnie pracujących osób, od których zależą wartości docelowe czasu odpowiedzi.
+- **NFR-02** — oczekiwana liczba zgłoszeń w szczycie (kanał e-mail i formularz WWW).
+- **NFR-03** — okno pracy działu obsługi, progi RPO i RTO oraz dopuszczalny czas niedostępności (ZAL-02).
+- **NFR-04** — okres przechowywania danych i logów oraz tryb realizacji usunięcia danych klienta.
+- **NFR-06** — zakres i termin testu z użytkownikami.
+- **NFR-08** — lista przeglądarek używanych u Zamawiającego i oczekiwany format zestawień.
