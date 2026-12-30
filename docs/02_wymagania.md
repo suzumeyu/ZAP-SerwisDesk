@@ -23,7 +23,7 @@ Dyrektor operacyjny (INT-01) pełni funkcję sponsora biznesowego. Na obecnym et
 
 ### Macierz uprawnień
 
-Macierz przedstawia proponowany podział uprawnień aktorów systemu SerwisDesk na podstawie zakresu projektu, wymagań FR-01–FR-05 oraz procesu PROC-01.
+Macierz przedstawia proponowany podział uprawnień aktorów systemu SerwisDesk na podstawie zakresu projektu, wymagań funkcjonalnych oraz procesów PROC-01 i PROC-02.
 
 | Operacja / funkcjonalność | Gość ACT-01 | Klient ACT-02 | Pracownik ACT-03 | Administrator ACT-04 | Serwis ACT-05 | Kierownik ACT-06 |
 |---|---|---|---|---|---|---|
@@ -32,25 +32,25 @@ Macierz przedstawia proponowany podział uprawnień aktorów systemu SerwisDesk 
 | MOD-02 – Podgląd własnej sprawy w aplikacji | ✖ | DP | ✖ | ✖ | ✖ | ✖ |
 | MOD-02 – Podgląd spraw w zakresie służbowym | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
 | MOD-02 – Zmiana statusu sprawy (FR-04) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
-| MOD-02 – Zamknięcie zgłoszenia serwisowego | ✖ | ✖ | DP | ✖ | ✖ | DP |
-| MOD-02 – Rozstrzygnięcie i zamknięcie reklamacji | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-02 – Zamknięcie zgłoszenia serwisowego (FR-08) | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-02 – Rozstrzygnięcie i zamknięcie reklamacji (FR-08) | ✖ | ✖ | DP | ✖ | ✖ | DP |
 | MOD-02 – Ponowne otwarcie sprawy | ✖ | DP | DP | ✖ | ✖ | DP |
 | MOD-03 – Ustalenie typu i kategorii sprawy (FR-02) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
 | MOD-03 – Dostęp do kolejki weryfikacji (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
 | MOD-03 – Ręczne przypisanie sprawy do grupy wsparcia (FR-03) | ✖ | ✖ | DP | ✖ | ✖ | DP |
-| MOD-03 – Korekta przypisania sprawy z podaniem powodu | ✖ | ✖ | DP | ✖ | ✖ | DP |
-| MOD-04 – Monitorowanie terminów SLA (FR-05) | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
-| MOD-04 – Podgląd raportów SLA | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
-| MOD-04 – Nadzór nad eskalacjami | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-03 – Korekta przypisania sprawy z podaniem powodu (FR-11) | ✖ | ✖ | DP | ✖ | ✖ | DP |
+| MOD-04 – Monitorowanie terminów SLA (FR-05, FR-10) | ✖ | ✖ | Z1 | ✖ | ✖ | Z2 |
+| MOD-04 – Podgląd raportów SLA (FR-13) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
+| MOD-04 – Nadzór nad eskalacjami (FR-12) | ✖ | ✖ | ✖ | ✖ | ✖ | Z2 |
 | MOD-05 – Uzupełnianie informacji dotyczących sprawy przez e-mail | ✖ | Własne | ✖ | ✖ | ✖ | ✖ |
-| MOD-05 – Komunikacja z klientem | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
+| MOD-05 – Komunikacja z klientem (FR-06) | ✖ | ✖ | Z1 | ✖ | ✖ | DP |
 | MOD-05 – Podgląd historii sprawy | ✖ | DP | Z1 | ✖ | ✖ | Z2 |
 | MOD-05 – Przekazywanie wyników diagnozy lub naprawy e-mailem | ✖ | ✖ | ✖ | ✖ | DP | ✖ |
 | MOD-06 – Zarządzanie kontami użytkowników | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
-| MOD-06 – Nadawanie i odbieranie ról | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
-| MOD-06 – Konfiguracja kategorii i grup wsparcia | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Nadawanie i odbieranie ról (FR-07) | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Konfiguracja kategorii i grup wsparcia (FR-09) | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
 | MOD-06 – Konfiguracja reguł przydziału | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
-| MOD-06 – Konfiguracja parametrów SLA | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
+| MOD-06 – Konfiguracja parametrów SLA (FR-09) | ✖ | ✖ | ✖ | ✔ | ✖ | ✖ |
 
 **Legenda:**
 
@@ -111,7 +111,7 @@ Wzorce: S08 — atlas diagramów.
 
 **Wyzwalacz:** Zgłoszenie sprawy przez formularz WWW lub e-mail.
 **Aktorzy:** ACT-02, ACT-03.
-**Powiązane wymagania:** FR-01, FR-02, FR-03.
+**Powiązane wymagania:** FR-01, FR-02, FR-03, FR-06 (częściowo).
 
 ```mermaid
 flowchart TD
@@ -225,7 +225,7 @@ rezygnacją klienta przed rejestracją zgłoszenia
 
 **Wyzwalacz:** Zarejestrowanie sprawy objętej terminem pierwszej odpowiedzi.
 **Aktorzy:** ACT-03, ACT-06.
-**Powiązane wymagania:** FR-05.
+**Powiązane wymagania:** FR-05, FR-06, FR-12 (częściowo).
 
 ```mermaid
 flowchart TD
@@ -277,7 +277,7 @@ flowchart TD
     K10 --> K11
     K11 --> E([Koniec - odpowiedź w terminie])
     K9 -->|Nie - przekroczono SLA lub była eskalacja| K12
-    K12 --> E2([Koniec - obsługa zakończona po terminie SLA])
+    K12 --> E2([Koniec - pierwsza odpowiedź po terminie SLA])
 ```
 
 **Opis:** System rozpoczyna monitorowanie terminu pierwszej merytorycznej odpowiedzi po zarejestrowaniu sprawy objętej SLA, zgodnie z regułami oznaczonymi jako „Do potwierdzenia” (FR-05, ZAL-02). Termin jest monitorowany również w trakcie przygotowywania odpowiedzi przez pracownika obsługi (ACT-03). W przypadku odpowiedzi wysłanej w terminie system rejestruje zakończenie licznika i oznacza sprawę jako obsłużoną w terminie. Po przekroczeniu terminu system oznacza sprawę jako opóźnioną i przekazuje ją do kierownika (ACT-06), który podejmuje eskalację oraz – w zakresie uprawnień oznaczonym jako „Do potwierdzenia” (sekcja 2.1) – przydziela lub pilnie przekierowuje sprawę do pracownika. Po wysłaniu pierwszej odpowiedzi system kończy naliczanie SLA i weryfikuje dotrzymanie terminu na podstawie rzeczywistego czasu wysłania oraz wcześniejszego oznaczenia eskalacji (FR-05, P-01 w Issue #8).
@@ -300,18 +300,20 @@ flowchart TD
 | FR-01 | Rejestracja zgłoszenia przez WWW | Jako klient chcę złożyć zgłoszenie przez formularz internetowy, aby zgłosić problem z zakupionym sprzętem. | ACT-02 | Must | PROC-01 | MOD-01 |
 | FR-02 | Rejestracja reklamacji z e-maila | Jako klient chcę, aby reklamacja wysłana przeze mnie e-mailem była automatycznie rejestrowana w systemie, abym otrzymał potwierdzenie jej przyjęcia wraz z numerem referencyjnym. | ACT-02 | Must | PROC-01 | MOD-01 |
 | FR-03 | Automatyczne przypisanie sprawy do grupy wsparcia | Jako pracownik obsługi chcę, aby sprawy były automatycznie przypisywane do odpowiednich grup wsparcia, aby ograniczyć liczbę błędnych przypisań. | ACT-03 | Must | PROC-01 | MOD-03 |
-| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | | MOD-02 |
-| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | | MOD-04 |
-| FR-06 | Wysłanie odpowiedzi do klienta | Jako pracownik obsługi chcę wysyłać odpowiedzi do klienta bezpośrednio z poziomu prowadzonej sprawy, aby przekazywać informacje dotyczące jej realizacji, prosić o uzupełnienie brakujących danych oraz zachować ciągłość korespondencji. | ACT-03 | Must | | MOD-05 |
-| FR-07 | Zarządzanie rolami i uprawnieniami | Jako administrator chcę zarządzać przypisaniem ról i wynikającymi z nich uprawnieniami użytkowników, aby zapewnić im dostęp wyłącznie do funkcjonalności i danych niezbędnych do wykonywania obowiązków. | ACT-04 | Must | | MOD-06 |
-| FR-08 | Rozwiązanie i zamknięcie sprawy | Jako pracownik obsługi chcę rejestrować sposób rozwiązania sprawy oraz zamykać ją zgodnie z posiadanymi uprawnieniami, aby zakończyć proces obsługi i zachować informacje o jego wyniku. | ACT-03 | Must | | MOD-02 |
-| FR-09 | Konfiguracja kategorii, grup wsparcia i parametrów SLA | Jako administrator chcę konfigurować kategorie spraw, grupy wsparcia oraz parametry SLA, aby dostosować działanie systemu do zatwierdzonych reguł biznesowych i zapewnić prawidłowy przebieg obsługi zgłoszeń. | ACT-04 | Must | | MOD-06 |
-| FR-10 | Monitorowanie terminu rozwiązania sprawy | Jako kierownik obsługi chcę monitorować terminy rozwiązania spraw w nadzorowanych grupach wsparcia, aby identyfikować opóźnienia i podejmować działania ograniczające przekroczenia SLA. | ACT-06 | Should | | MOD-04 |
-| FR-11 | Ręczna korekta przydziału sprawy z uzasadnieniem | Jako pracownik obsługi chcę mieć możliwość skorygowania przydziału sprawy do grupy wsparcia wraz z podaniem uzasadnienia, aby ograniczyć liczbę błędnych przypisań i zachować historię wprowadzonych zmian. | ACT-03 | Should | | MOD-03 |
-| FR-12 | Powiadamianie o zagrożeniu przekroczenia SLA i eskalacja | Jako kierownik obsługi chcę otrzymywać powiadomienia o sprawach zagrożonych przekroczeniem SLA oraz mieć możliwość ich eskalacji, aby odpowiednio wcześnie reagować na ryzyko opóźnień. | ACT-06 | Should | | MOD-04 |
-| FR-13 | Generowanie raportów dotyczących obsługi spraw | Jako kierownik obsługi chcę generować zestawienia dotyczące obsługi spraw (liczbę zgłoszeń, terminowość pierwszej odpowiedzi, czasy rozwiązania i rozstrzygnięcia w podziale na grupy wsparcia i kategorie), aby ocenić obciążenie działu i przekazać Zamawiającemu dane o jakości obsługi bez ręcznego zestawiania ich w arkuszu. | ACT-06 | Could | | MOD-04 |
-| FR-14 | Powiadamianie klienta o zmianie statusu sprawy | Jako klient chcę otrzymywać automatyczne powiadomienia o zmianie statusu mojej sprawy, aby na bieżąco śledzić postępy jej realizacji i wiedzieć, kiedy wymagane jest podjęcie przeze mnie dodatkowych działań. | ACT-02 | Could | | MOD-05 |
-| FR-15 | Automatyczna realizacja zwrotu środków | Jako klient chcę otrzymywać automatyczny zwrot środków po pozytywnym rozpatrzeniu reklamacji, aby skrócić czas oczekiwania na zwrot pieniędzy. | ACT-02 | Won't (v1.0) | — | Poza zakresem |
+| FR-04 | Zmiana statusu sprawy | Jako pracownik obsługi chcę zmieniać status sprawy, aby jej aktualny etap realizacji był widoczny w systemie. | ACT-03 | Must | - | MOD-02 |
+| FR-05 | Kontrola terminu pierwszej odpowiedzi | Jako pracownik obsługi chcę monitorować termin pierwszej odpowiedzi na zgłoszenie, aby ograniczyć liczbę spraw obsługiwanych z opóźnieniem. | ACT-03 | Must | PROC-02 | MOD-04 |
+| FR-06 | Wysłanie odpowiedzi do klienta | Jako pracownik obsługi chcę wysyłać odpowiedzi do klienta bezpośrednio z poziomu prowadzonej sprawy, aby przekazywać informacje dotyczące jej realizacji, prosić o uzupełnienie brakujących danych oraz zachować ciągłość korespondencji. | ACT-03 | Must | PROC-01, PROC-02 | MOD-05 |
+| FR-07 | Zarządzanie rolami i uprawnieniami | Jako administrator chcę zarządzać przypisaniem ról i wynikającymi z nich uprawnieniami użytkowników, aby zapewnić im dostęp wyłącznie do funkcjonalności i danych niezbędnych do wykonywania obowiązków. | ACT-04 | Must | - | MOD-06 |
+| FR-08 | Rozwiązanie i zamknięcie sprawy | Jako pracownik obsługi chcę rejestrować sposób rozwiązania sprawy oraz zamykać ją zgodnie z posiadanymi uprawnieniami, aby zakończyć proces obsługi i zachować informacje o jego wyniku. | ACT-03 | Must | - | MOD-02 |
+| FR-09 | Konfiguracja kategorii, grup wsparcia i parametrów SLA | Jako administrator chcę konfigurować kategorie spraw, grupy wsparcia oraz parametry SLA, aby dostosować działanie systemu do zatwierdzonych reguł biznesowych i zapewnić prawidłowy przebieg obsługi zgłoszeń. | ACT-04 | Must | - | MOD-06 |
+| FR-10 | Monitorowanie terminu rozwiązania sprawy | Jako kierownik obsługi chcę monitorować terminy rozwiązania spraw w nadzorowanych grupach wsparcia, aby identyfikować opóźnienia i podejmować działania ograniczające przekroczenia SLA. | ACT-06 | Should | - | MOD-04 |
+| FR-11 | Ręczna korekta przydziału sprawy z uzasadnieniem | Jako pracownik obsługi chcę mieć możliwość skorygowania przydziału sprawy do grupy wsparcia wraz z podaniem uzasadnienia, aby ograniczyć liczbę błędnych przypisań i zachować historię wprowadzonych zmian. | ACT-03 | Should | - | MOD-03 |
+| FR-12 | Powiadamianie o zagrożeniu przekroczenia SLA i eskalacja | Jako kierownik obsługi chcę otrzymywać powiadomienia o sprawach zagrożonych przekroczeniem SLA oraz mieć możliwość ich eskalacji, aby odpowiednio wcześnie reagować na ryzyko opóźnień. | ACT-06 | Should | PROC-02 (częściowo) | MOD-04 |
+| FR-13 | Generowanie raportów dotyczących obsługi spraw | Jako kierownik obsługi chcę generować zestawienia dotyczące obsługi spraw (liczbę zgłoszeń, terminowość pierwszej odpowiedzi, czasy rozwiązania i rozstrzygnięcia w podziale na grupy wsparcia i kategorie), aby ocenić obciążenie działu i przekazać Zamawiającemu dane o jakości obsługi bez ręcznego zestawiania ich w arkuszu. | ACT-06 | Could | - | MOD-04 |
+| FR-14 | Powiadamianie klienta o zmianie statusu sprawy | Jako klient chcę otrzymywać automatyczne powiadomienia o zmianie statusu mojej sprawy, aby na bieżąco śledzić postępy jej realizacji i wiedzieć, kiedy wymagane jest podjęcie przeze mnie dodatkowych działań. | ACT-02 | Could | - | MOD-05 |
+| FR-15 | Automatyczna realizacja zwrotu środków | Jako klient chcę otrzymywać automatyczny zwrot środków po pozytywnym rozpatrzeniu reklamacji, aby skrócić czas oczekiwania na zwrot pieniędzy. | ACT-02 | Won't (v1.0) | - | Poza zakresem |
+
+**Uwaga:** Znak „-” w kolumnie Proces oznacza brak bezpośredniego powiązania wymagania z procesami zamodelowanymi w sekcji 2.2. Powiązanie częściowe oznacza, że diagram przedstawia jedynie wybrane elementy danego wymagania.
 
 ### Kryteria akceptacji
 
@@ -404,7 +406,7 @@ flowchart TD
 - **When** Pracownik obsługi otwiera widok szczegółów sprawy.
 - **Then** System wyświetla informację o przekroczeniu terminu pierwszej merytorycznej odpowiedzi.
 
-#### FR-06 – Wysłanie odpowiedzi do klienta
+#### FR-06: Wysłanie odpowiedzi do klienta
 
 - **Given** Pracownik obsługi posiada uprawnienia do obsługi danej sprawy, a w systemie znajdują się poprawne dane kontaktowe klienta.
 - **When** Pracownik wprowadza treść odpowiedzi i zatwierdza jej wysłanie.
@@ -434,9 +436,9 @@ flowchart TD
 - **When** Próbuje wysłać odpowiedź do klienta.
 - **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i nie wysyła wiadomości.
 
-**Do potwierdzenia:** możliwość dołączania załączników do odpowiedzi, zasady korzystania z szablonów wiadomości oraz wpływ wysłania prośby o uzupełnienie informacji na status sprawy i naliczanie czasu SLA (P-01, Issue #8).
+**Do potwierdzenia:** Możliwość dołączania załączników do odpowiedzi, zasady korzystania z szablonów wiadomości oraz wpływ wysłania prośby o uzupełnienie informacji na status sprawy i naliczanie czasu SLA (P-01, Issue #8).
 
-#### FR-07 – Zarządzanie rolami i uprawnieniami
+#### FR-07: Zarządzanie rolami i uprawnieniami
 
 - **Given** Administrator posiada uprawnienia do zarządzania rolami, a w systemie istnieje aktywne konto użytkownika i zdefiniowana rola.
 - **When** Administrator przypisuje rolę do konta użytkownika.
@@ -454,9 +456,9 @@ flowchart TD
 - **When** Próbuje zmienić przypisanie ról.
 - **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i zachowuje dotychczasowe przypisania.
 
-**Do potwierdzenia:** zasady zatwierdzania zmian uprawnień, możliwość łączenia ról oraz zasady nadawania uprawnień administracyjnych.
+**Do potwierdzenia:** Zasady zatwierdzania zmian uprawnień, możliwość łączenia ról oraz zasady nadawania uprawnień administracyjnych.
 
-#### FR-08 – Rozwiązanie i zamknięcie sprawy
+#### FR-08: Rozwiązanie i zamknięcie sprawy
 
 - **Given** Pracownik obsługi posiada uprawnienia do prowadzenia sprawy i ustalono sposób jej rozwiązania.
 - **When** Pracownik wprowadza opis rozwiązania i zatwierdza zapis.
@@ -480,9 +482,9 @@ flowchart TD
 - **When** Próbuje ją zamknąć.
 - **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i nie zmienia statusu sprawy.
 
-**Do potwierdzenia:** osoby uprawnione do rozstrzygania i zamykania reklamacji, konieczność uzyskania zgody kierownika, warunki ponownego otwarcia sprawy oraz możliwość zamknięcia sprawy w przypadku braku odpowiedzi klienta (P-03 i P-05, Issue #8).
+**Do potwierdzenia:** Osoby uprawnione do rozstrzygania i zamykania reklamacji, konieczność uzyskania zgody kierownika, warunki ponownego otwarcia sprawy oraz możliwość zamknięcia sprawy w przypadku braku odpowiedzi klienta (P-03 i P-05, Issue #8).
 
-#### FR-09 – Konfiguracja kategorii, grup wsparcia i parametrów SLA
+#### FR-09: Konfiguracja kategorii, grup wsparcia i parametrów SLA
 
 - **Given** Administrator posiada uprawnienia do zarządzania konfiguracją systemu.
 - **When** Dodaje lub modyfikuje kategorię sprawy albo grupę wsparcia i zatwierdza poprawne dane.
@@ -506,17 +508,17 @@ flowchart TD
 - **When** Próbuje zmienić kategorię, grupę wsparcia lub parametr SLA.
 - **Then** System odrzuca operację, wyświetla komunikat o braku uprawnień i nie modyfikuje konfiguracji.
 
-**Do potwierdzenia:** szczegółowe progi SLA, kalendarz pracy, zasady wstrzymywania licznika oraz wpływ zmian konfiguracji na wcześniej zarejestrowane sprawy (ZAL-01, ZAL-02, Issue #8).
+**Do potwierdzenia:** Szczegółowe progi SLA, kalendarz pracy, zasady wstrzymywania licznika oraz wpływ zmian konfiguracji na wcześniej zarejestrowane sprawy (ZAL-01, ZAL-02, Issue #8).
 
-#### FR-10 – Monitorowanie terminu rozwiązania sprawy
+#### FR-10: Monitorowanie terminu rozwiązania sprawy
 
 - **Given** Kierownik obsługi posiada dostęp do spraw w zakresie Z2, a sprawy mają wyznaczone terminy rozwiązania.
 - **When** Kierownik otwiera widok monitorowania terminów.
 - **Then** System wyświetla sprawy z nadzorowanych grup wsparcia wraz z czasem pozostałym do terminu oraz oznacza sprawy, dla których termin został przekroczony.
 
-**Do potwierdzenia:** zasady naliczania i wstrzymywania terminu rozwiązania sprawy (ZAL-02, Issue #8).
+**Do potwierdzenia:** Zasady naliczania i wstrzymywania terminu rozwiązania sprawy (ZAL-02, Issue #8).
 
-#### FR-11 – Ręczna korekta przydziału sprawy z uzasadnieniem
+#### FR-11: Ręczna korekta przydziału sprawy z uzasadnieniem
 
 - **Given** Pracownik obsługi posiada dostęp do sprawy zgodnie z zakresem Z1 oraz odpowiednie uprawnienie do korekty przydziału, a sprawa wymaga zmiany grupy wsparcia.
 - **When** Pracownik wybiera inną dostępną grupę wsparcia i podaje uzasadnienie.
@@ -528,9 +530,9 @@ flowchart TD
 - **When** Próbuje zatwierdzić zmianę przydziału.
 - **Then** System blokuje operację, informuje o konieczności podania uzasadnienia i zachowuje dotychczasowy przydział.
 
-**Do potwierdzenia:** zakres uprawnień do ręcznej korekty przydziału oraz sposób określania przyczyn zmiany przydziału (P-04, Issue #8).
+**Do potwierdzenia:** Zakres uprawnień do ręcznej korekty przydziału oraz sposób określania przyczyn zmiany przydziału (P-04, Issue #8).
 
-#### FR-12 – Powiadamianie o zagrożeniu przekroczenia SLA i eskalacja
+#### FR-12: Powiadamianie o zagrożeniu przekroczenia SLA i eskalacja
 
 - **Given** Sprawa posiada określony termin SLA oraz skonfigurowany próg ostrzeżenia.
 - **When** System wykrywa osiągnięcie progu ostrzeżenia.
@@ -542,9 +544,9 @@ flowchart TD
 - **When** Kierownik inicjuje eskalację sprawy.
 - **Then** System realizuje eskalację zgodnie ze skonfigurowanymi regułami i zapisuje informację o wykonanej operacji w historii sprawy.
 
-**Do potwierdzenia:** progi ostrzeżenia, odbiorcy powiadomień, warunki uruchomienia eskalacji oraz sposób jej realizacji (P-01, ZAL-02, Issue #8).
+**Do potwierdzenia:** Progi ostrzeżenia, odbiorcy powiadomień, warunki uruchomienia eskalacji oraz sposób jej realizacji (P-01, ZAL-02, Issue #8).
 
-#### FR-13 – Generowanie raportów dotyczących obsługi spraw
+#### FR-13: Generowanie raportów dotyczących obsługi spraw
 
 - **Given** Kierownik obsługi posiada uprawnienie do generowania zestawień w zakresie Z2, a w systemie istnieją sprawy spełniające kryteria zestawienia.
 - **When** Kierownik wybiera zakres zestawienia (okres, grupy wsparcia, kategorie spraw) i zatwierdza jego wygenerowanie.
@@ -570,9 +572,9 @@ flowchart TD
 
 **Zakres wymagania:** FR-10 i FR-12 dotyczą monitorowania terminów poszczególnych spraw oraz reakcji na zagrożenie przekroczenia SLA. FR-13 dotyczy zestawień zbiorczych za wybrany okres, bez wysyłania powiadomień i bez wpływu na przebieg obsługi sprawy.
 
-**Do potwierdzenia:** zakres wskaźników, definicje terminowości pierwszej odpowiedzi i terminowości rozwiązania sprawy, dostępne okresy zestawień, możliwość eksportu i oczekiwany format pliku (CSV lub XLSX), odbiorcy zestawień oraz okres przechowywania wygenerowanych raportów (ZAL-02, Issue #8).
+**Do potwierdzenia:** Zakres wskaźników, definicje terminowości pierwszej odpowiedzi i terminowości rozwiązania sprawy, dostępne okresy zestawień, możliwość eksportu i oczekiwany format pliku (CSV lub XLSX), odbiorcy zestawień oraz okres przechowywania wygenerowanych raportów (ZAL-02, Issue #8).
 
-#### FR-14 – Powiadamianie klienta o zmianie statusu sprawy
+#### FR-14: Powiadamianie klienta o zmianie statusu sprawy
 
 - **Given** W systemie istnieje zarejestrowana sprawa z poprawnym adresem e-mail klienta, a nowy status jest objęty regułami powiadamiania.
 - **When** System zapisuje zmianę statusu sprawy.
@@ -596,9 +598,9 @@ flowchart TD
 - **When** System podejmuje próbę wysłania powiadomienia.
 - **Then** System rejestruje nieudaną próbę wysyłki, zachowuje zmieniony status sprawy i umożliwia ponowienie wysyłki powiadomienia.
 
-**Do potwierdzenia:** lista statusów powodujących automatyczne wysłanie powiadomienia, zakres informacji przekazywanych klientowi oraz zasady ponawiania nieudanych prób wysyłki.
+**Do potwierdzenia:** Lista statusów powodujących automatyczne wysłanie powiadomienia, zakres informacji przekazywanych klientowi oraz zasady ponawiania nieudanych prób wysyłki.
 
-#### FR-15 – Automatyczna realizacja zwrotu środków
+#### FR-15: Automatyczna realizacja zwrotu środków
 
 **Uzasadnienie wyłączenia z zakresu:**
 
@@ -608,7 +610,7 @@ Ewentualny zwrot środków będzie realizowany poza systemem SerwisDesk, zgodnie
 
 Rozszerzenie systemu o automatyczne zwroty może zostać rozważone w kolejnych wersjach po uzgodnieniu zakresu z Zamawiającym.
 
-**Kryteria akceptacji:** nie dotyczy – wymaganie poza zakresem wersji v1.0.
+**Kryteria akceptacji:** Nie dotyczy – wymaganie poza zakresem wersji v1.0.
 
 #### Podsumowanie wymagań funkcjonalnych
 
